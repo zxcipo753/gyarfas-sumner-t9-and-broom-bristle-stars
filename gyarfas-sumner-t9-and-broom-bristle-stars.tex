@@ -1,0 +1,658 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=.91in,bottom=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordinary and fractional colouring for the nine-vertex tree T9, two ten-vertex extensions, and broom-bristle trees},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Forbidden induced trees and chromatic number},pdfkeywords={induced trees, fractional colouring, Gyarfas-Sumner conjecture, rainbow paths}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\gs}{Gy\'arf\'as--Sumner}
+\newcommand{\family}{\mathcal S}
+\newcommand{\Ram}{\operatorname{Ram}}
+\newcommand{\combT}{\operatorname{Comb}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\journal}[4]{\emph{#1} \textbf{#2} (#3), #4}
+\definecolor{inkblue}{RGB}{28,75,111}
+\definecolor{leafgreen}{RGB}{21,104,88}
+\tikzset{v/.style={circle,fill=black,inner sep=0pt,minimum size=3.7pt},
+branch/.style={v,fill=inkblue,minimum size=5.5pt},
+tip/.style={v,fill=leafgreen},edge/.style={line width=.65pt},
+tag/.style={font=\scriptsize,inner sep=1.2pt}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\title{Ordinary and fractional colouring for the nine-vertex tree \(T_9\),\\ two ten-vertex extensions, and broom-bristle trees}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(T_9\) be the tree obtained from a six-vertex path by adding a leaf at each of its second, third and fourth vertices. We prove that triangle-free \(T_9\)-free graphs have bounded chromatic number and that each of their closed two-balls is 16-colourable. Bounding the number of triangles on each edge gives an ordinary chromatic bound for \(T_9\) and for two specified ten-vertex extensions. The proof uses a packing of centres and four sharp, finitely certified statements about induced paths. A periodic bipartite example determines the limit on handle length in this argument. At arbitrary clique number, a bound on one-ball chromatic number gives a two-ball bound for \(T_9\). We also prove that every \(T_9\)-free graph of clique number at most \(k\) has fractional chromatic number at most \(232^{k-1}(k-1)!\). A weighted reduction to ordered stable partitions gives fractional bounds for every tree obtained by identifying the roots of finitely many brooms and bristles of arbitrary lengths.
+\end{abstract}
+
+\section{Three consecutive branching vertices}\label{sec:intro}
+Which trees must occur as induced subgraphs when the chromatic number is large compared with the clique number? Gy\'arf\'as \cite{gy75,gy87} and Sumner \cite{sumner} conjectured that every fixed tree must occur. For paths one can extend an induced path towards a connected set of large chromatic number, paying for a single neighbourhood at each step. A branching vertex presents a different difficulty. The next vertex must reach the remaining set while avoiding all the arms already chosen.
+
+Gy\'arf\'as, Szemer\'edi and Tuza proved the radius-two case in triangle-free hosts \cite{gst}. Kierstead and Penrice removed the triangle-free hypothesis \cite{kp}. Scott proved the result for subdivisions of stars \cite{scott}. In the terminology of brooms rooted at the free end of the handle, the results of Kierstead and Zhu \cite{kz} and of Scott and Seymour \cite{brooms} include multibrooms with handles of length two, and mixtures of lengths one and two, respectively. Chudnovsky, Scott and Seymour treated, among other trees, a star and a subdivided star joined at their centres by a path, and a subdivided star with one extra leaf \cite{distant}. The result for two paths joined by an edge is due to Chudnovsky, Scott, Seymour and Spirkl and appears in Spirkl's thesis \cite{spirkl,survey}. These families permit considerable freedom within an arm. They leave a first difficulty already on nine vertices.
+
+Number the vertices of a path \(z_0,\ldots,z_{q-1}\) in order. On \(P_6\) add one leaf at each of \(z_1,z_2,z_3\) to obtain \(T_9\). On \(P_7\) do the same to obtain \(A_{10}\), or add the leaves at \(z_2,z_3,z_4\) to obtain \(B_{10}\). In each tree write \(a,b,c\) for its successive branching vertices. Besides the leaf at \(b\), the arms at \(a\) and at \(c\) have lengths \((1,1),(1,2)\) for \(T_9\), \((1,1),(1,3)\) for \(A_{10}\), and \((1,2),(1,2)\) for \(B_{10}\). In particular \(T_9\) has diameter five and radius three. Among all trees on at most nine vertices it alone falls outside the published families just listed. It also misses the rooted templates from the unwritten extensions described at the end of \cite[\S3]{survey}, with the attachment root specified as in the census below. Section~\ref{sec:strip} gives the membership tests and census.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[edge,x=.52cm,y=.52cm]
+\foreach \row/\last/\start/\name in {4.3/5/1/T_9,2.15/6/1/A_{10},0/6/2/B_{10}}{
+\begin{scope}[shift={(0,\row)}]
+\node[anchor=east] at (-.55,.2) {$\name$};
+\draw (0,0)--(\last,0);
+\foreach \i in {0,...,\last}{\node[v] at (\i,0) {}; \node[tag,below] at (\i,-.21) {$z_{\i}$};}
+\foreach \j/\l in {0/a,1/b,2/c}{
+\pgfmathtruncatemacro{\i}{\start+\j}
+\draw (\i,0)--(\i,.79); \node[branch] at (\i,0) {};
+\node[tip] at (\i,.79) {}; \node[tag,right] at (\i+.03,.38) {$\l$};}
+\end{scope}}
+\begin{scope}[shift={(10,1.85)},x=.83cm,y=.66cm]
+\foreach \j in {0,1,2}{
+\pgfmathsetmacro{\xx}{2*\j}
+\draw (\xx,0)--(\xx+1,1)--(\xx+2,0)--(\xx+1,-1)--cycle;
+\draw (\xx+1,1)--(\xx+1,2.38); \draw (\xx+1,-1)--(\xx+1,-1.73);
+\foreach \yy in {1,-1}{\node[v] at (\xx+1,\yy) {};}
+\foreach \yy in {1.68,2.38,-1.73}{\node[tip] at (\xx+1,\yy) {};}
+}
+\draw[densely dotted] (-.58,0)--(0,0) (6,0)--(6.58,0);
+\foreach \x/\n in {0/j-1,2/j,4/j+1,6/j+2}{\node[branch] at (\x,0) {}; \node[tag,below] at (\x,-.50) {$A_{\n}$};}
+\node[tag,above left] at (.98,1.02) {$v_j$}; \node[tag,below left] at (.98,-1.02) {$w_j$};
+\node[font=\small] at (3,-2.52) {Periodic square strip};
+\end{scope}
+\end{tikzpicture}
+\caption{The three trees and the obstruction to a fourth edge in the long arm. In the strip, \(A_j=x_{2j}\), \(v_j=x_{2j-1}\), and \(w_j=p_{2j}\). The two connectors in each square carry pendant paths of lengths two and one.}\label{fig:trees}
+\end{figure}
+
+All graphs are finite and simple. Copies and exclusions are induced unless specified otherwise. Write \(\chi(X)=\chi(G[X])\) when the ambient graph is clear. The cost of a vertex set is its chromatic number. The parameter \(\chi^r(G)\) is the maximum chromatic number of an induced closed radius-\(r\) ball, with value zero on the empty graph. Write \(D(G)=\max_{uv\in E(G)}|N(u)\cap N(v)|\), again zero if there are no edges. Let \(R_s(k)\) be a threshold above which every proper colouring of a graph of clique number at most \(k\) has an induced \(s\)-vertex path of distinct colours. Write \(R_s=R_s(2)\). Appendix~\ref{sec:rainbow} proves the existence of these thresholds, following Scott and Seymour \cite{rainbow}. The supplied colouring can use arbitrarily many colours.
+
+\begin{theorem}\label{th:triangle}
+If \(G\) is triangle-free and \(T_9\)-free, then
+\[
+ \chi^2(G)\le16,\qquad
+ \chi(G)\le 1+R_5+R_5R_{11}\chi^2(G)\le1+R_5+16R_5R_{11}.
+\]
+\end{theorem}
+\begin{theorem}\label{th:book}
+For each integer \(D\ge0\) and each \(T\in\{T_9,A_{10},B_{10}\}\), there is a constant \(B_T(D)\) such that every \(T\)-free graph \(G\) with \(D(G)\le D\) satisfies \(\chi(G)\le B_T(D)\).
+\end{theorem}
+Thus the ordinary conclusion holds for each of the three exclusions in triangle-free graphs and in graphs excluding the diamond as a subgraph. For induced-diamond-free graphs of clique number at most \(k\ge2\), the common neighbours of an edge form a clique, so \(D(G)\le k-2\). More generally, forbidding \(K_{k+1}\) and the induced book \(K_2\vee\overline K_m\) bounds \(D(G)\) by Ramsey's theorem. Complete graphs illustrate why the clique cap matters in the induced-diamond formulation.
+\begin{theorem}\label{th:local}
+There is a function \(f\) such that every \(T_9\)-free graph with \(\chi^1(G)\le\tau\) satisfies \(\chi^2(G)\le f(\tau)\). In every hereditary 2-controlled class, the \(T_9\)-free members are \(\chi\)-bounded.
+\end{theorem}
+
+A rooted broom is a path starting at the root with a star centred at its far end. A rooted bristle is a path starting at the root with one additional leaf at a specified path vertex. Lengths are measured in edges. We allow paths and single edges as degenerate branches. The trees in the next assertion are obtained by identifying just the initial vertices of the branches.
+\begin{samepage}\begin{theorem}\label{th:frac}
+If \(G\) is \(T_9\)-free with \(\omega(G)\le k\), \(k\ge1\), then
+\[
+                 \chi_f(G)\le C_k=232^{k-1}(k-1)! .
+\]
+In particular \(\alpha_w(G)\ge w(G)/232\) at clique cap two, for every nonnegative vertex weight \(w\), and \(\chi(G)\le1+\lceil C_k\ln |V(G)|\rceil\) for \(G\ne\varnothing\).
+For every fixed tree \(T\) obtained by gluing rooted brooms and bristles at a common root, the fractional chromatic number of \(T\)-free graphs is bounded at every clique cap.
+\end{theorem}\end{samepage}
+Nguyen, Scott and Seymour proved the fractional assertion for multibrooms \cite[Theorem~1.5]{nearlinear}. In a multibroom only the common root can have degree at least three and two nonleaf neighbours. This property persists in connected induced subtrees. Both \(b\) and \(c\) in \(T_9\) have these two properties. For an arbitrary forbidden tree, the bound of Nguyen, Scott and Seymour on ordinary chromatic number is subpolynomial in the graph order. Bierbaumer and Buci\'c give a polylogarithmic bound at fixed clique cap \cite{bier}.
+
+For \(j,h\ge1\), let \(C(j,h)\) be the path \(z_0,\ldots,z_{j+h}\) with a leaf added at each \(z_1,\ldots,z_j\). Put \(\combT_j=C(j,2)\). Thus \(C(3,2)=T_9\) and \(C(3,3)=A_{10}\).
+\begin{theorem}\label{th:strip}
+In the ordered path configuration of Section~\ref{sec:packing}, eleven positions force \(C(3,3)\). For every positive number of positions there is a bipartite such configuration containing none of \(C(3,4),\combT_4,\combT_5\). Hence three is the largest handle length \(h\) for which sufficiently many positions force \(C(3,h)\).
+\end{theorem}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Excluded tree & Host hypothesis & Conclusion\\ \midrule
+\(T_9\) & Triangle-free & Uniform \(\chi\), \(\chi^2\le16\)\\
+\(T_9,A_{10},B_{10}\) individually & \(D(G)\le D\) & Uniform \(\chi\) for fixed \(D\)\\
+\(T_9\) & \(\chi^1(G)\le\tau\) & Uniform \(\chi^2\) for fixed \(\tau\)\\
+\(T_9\) & \(\omega(G)\le k\) & Explicit factorial bound on \(\chi_f\)\\
+Glued brooms and bristles & \(\omega(G)\le k\) & Uniform \(\chi_f\) for fixed tree and \(k\)\\
+\bottomrule\end{tabular}
+\caption{Host assumptions for the colouring conclusions. The first unresolved ordinary clique cap for \(T_9\) in general graphs is three.}\label{tab:scope}
+\end{table}
+
+\section{Private centres on an induced path}\label{sec:packing}
+A breadth-first search from one vertex need not put the highly chromatic part of a graph close to that vertex. A maximal packing at mutual distance at least three covers the graph by two-balls. Its first layer supplies private neighbours, but a second-layer path can still have chords to its chosen parents. The order of the centres controls the direction of every such contact.
+
+An \emph{ordered path configuration} on \(n\) positions consists of \(3n\) distinct vertices \(x_i,p_i,b_i\), \(0\le i<n\). The \(x_i\) form an induced path in index order. Each \(b_i\) sees only \(p_i\), and the parents \(p_i\) are stable. The edge \(p_ix_i\) is present and \(p_ix_{i-1},p_ix_{i+1}\) are absent whenever defined. Every further edge is \(p_ix_j\) with \(j\prec i\) in a single strict total order on the positions. This order may differ from path order. In the \emph{stable-trace} variant each \(N(p_i)\cap\{x_j\}\) is stable. This is equivalent to triangle-freeness of the configuration.
+
+\begin{lemma}\label{lem:finite}
+The least forcing lengths for \(T_9,A_{10},B_{10}\) in the ordered path configuration are \(11,11,13\), respectively. For \(B_{10}\) with stable traces, the least length is \(11\).
+\end{lemma}
+\begin{proof}
+For every potential edge \(x_jp_i\) with \(|i-j|>1\), introduce a Boolean variable, and for each pair of positions introduce a comparison variable. Each contact implies the corresponding comparison. For every triple forbid the two directed cycles of its comparison tournament. These clauses describe a total order because a tournament with no directed triangle is transitive. For stable traces add clauses prohibiting consecutive optional contacts in the same row. The immediate misses already take care of the compulsory contact.
+
+Under the assumption that the target is absent, consider any injection of its labelled vertices into the \(3n\) vertices. Ignore injections inconsistent on a fixed pair. For every remaining injection, take the disjunction of all disagreements at optional pairs, a negative literal for a required edge and a positive literal for a required nonedge. Target avoidance implies this clause. It suffices to refute any subset of these necessary clauses together with the structural clauses.
+
+The first four rows of Table~\ref{tab:rup} give the finite refutations. The checker reconstructs every pair of each listed injection. Each subsequent record gives a clause and a sequence of earlier clause numbers. Falsify its literals. Each indicated premise up to the last has a unique undetermined literal and forces it true. The last premise is false. Thus the recorded clause follows, and induction through the records proves the final empty clause. The replay specification and data are in \texttt{scripts/verify\_rup\_certificates.py}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Instance & Size & Variables & Structural & Injections & Inferences\\ \midrule
+\(T_9\) & 11 & 145 & 420 & 1,240 & 4,875\\
+\(A_{10}\) & 11 & 145 & 420 & 4,981 & 29,072\\
+\(B_{10}\) & 13 & 210 & 704 & 4,586 & 27,871\\
+\(B_{10}\), stable traces & 11 & 145 & 492 & 1,173 & 5,225\\
+Burling slice & 309 & 309 & 1,060 & 597 & 171\\ \bottomrule
+\end{tabular}
+\caption{Reverse unit-propagation (RUP) refutations. The path rows count positions, each representing three vertices. In the last row, 1,059 edge clauses and a nonemptiness clause specify a candidate first slice in a 309-vertex graph (Section~\ref{sec:slices}).}\label{tab:rup}
+\end{table}
+
+For the lower bounds, the following lists specify every optional contact. On ten positions take \(p_2x_0,p_4x_2,p_5x_7,p_7x_9\), in the order \(0,1,2,3,4,6,8,9,7,5\). This triangle-free graph on 30 vertices excludes \(T_9\). Both extensions contain \(T_9\).
+
+For \(B_{10}\) on twelve positions, use the order \(6,5,4,7,3,1,0,2,11,9,8,10\). In row order \(0,\ldots,11\) the off-diagonal neighbourhoods are
+\[
+\begin{array}{c|llllll}
+i&0&1&2&3&4&5\\
+N^*(p_i)&[3,7]&[3,7]&\{0\}\cup[4,7]&[5,7]&\{6\}&\varnothing\\[2pt]
+i&6&7&8&9&10&11\\
+N^*(p_i)&\varnothing&\{4\}&[0,6]&[0,7]\cup\{11\}&[0,8]&[0,7].
+\end{array}
+\]
+Intervals are inclusive. The construction checker exhausts induced injections in the two hosts. Each assignment filters the domains of every unassigned vertex by the required edge or nonedge. Interchangeable host twins are represented once in a search branch when their memberships in all domains agree. The search gives no copy of the relevant tree. Consecutive restrictions give the smaller lengths.
+\end{proof}
+
+\begin{proof}[Global inequality in Theorem~\ref{th:triangle}]
+Take an inclusion-maximal set \(S\) of vertices pairwise at distance at least three, counting distances between components as infinite. Every vertex lies within distance two of \(S\). Denote the exact layers by \(L_1,L_2\). Each vertex in \(L_1\) has a unique neighbour in \(S\). Colour \(L_1\) by that neighbour. Each fibre is stable. If \(\chi(L_1)>R_5\), a rainbow induced path \(y_0,\ldots,y_4\) has distinct private centres \(b_0,\ldots,b_4\). Extend the path by \(b_4\) at its far end and attach \(b_1,b_2,b_3\) at the three internal positions to obtain \(T_9\). Thus \(\chi(L_1)\le R_5\).
+
+Now take an actual \(R_5\)-colouring of \(L_1\). For a stable class \(P\), consider the vertices \(H\subseteq L_2\) that it covers. Order \(S\) and assign each \(x\in H\) the earliest \(b(x)\in S\) with a witness \(p(x)\in P\cap N(x)\cap N(b(x))\). Each centre fibre lies in a two-ball. Colour the fibres separately with the same set of \(t=\chi^2(G)\) colours, called shades. Within a shade the centre assignment is proper. If the shade costs more than \(R_{11}\) colours, a rainbow induced path has eleven distinct assigned centres. Its witnesses are distinct, since each has a unique centre. They are stable, their centres are private, and their path traces are stable. If \(p(x_i)\) sees \(x_j\) for \(i\ne j\), then \(b(x_i)\) was eligible for \(x_j\), so \(b(x_j)\) is earlier. Lemma~\ref{lem:finite} gives \(T_9\). Hence \(\chi(H)\le tR_{11}\). Summing over the covering stable classes of \(L_1\), and adding one colour for \(S\), proves the inequality. Overlapping sets may always be coloured with the sum of their palette sizes by assigning each vertex to one of them.
+\end{proof}
+
+\section{Two roles for the centre of a two-ball}\label{sec:fork}
+For \(\ell\ge1\), a \emph{fork of length \(\ell\)} at \(c\) consists of an induced path \(c-x_1-\cdots-x_\ell\) and a further neighbour \(y\) of \(c\) missing every \(x_i\).
+
+A prescribed fork at a child need not admit the opposite branch. For example take edges \(pv,vc_0,vc_1,c_0x,c_0y,c_1y,c_1z,xz\). Add a disjoint triangle-free graph \(J\) of minimum degree two and stable parents \(s_u\), one for each \(u\in J\), seeing exactly \(\{v,x\}\cup N_J(u)\). From \(p\), the last layer is \(J\) together with \(xz\) and the isolated \(y\). Every candidate opposite parent at \(v\), with \(p\) reserved as a leaf, meets the fixed fork \(c_0-x-z,c_0-y\), even though \(J\) misses the fork. We use \(v\) as the end branching vertex when it cannot serve as the middle one.
+
+\begin{lemma}\label{lem:private}
+A set \(Y\) covered by stable exterior parents each having at most one neighbour in \(Y\) has \(\chi(Y)\le3\) in a triangle-free \(T_9\)-free graph. Equality is possible.
+\end{lemma}
+\begin{proof}
+A connected triangle-free graph of chromatic number at least four contains an induced \(P_5\). Start at \(y_0\) and remove its stable open neighbourhood. A component of chromatic number at least three remains, disjoint from \(y_0\) and touching some neighbour \(y_1\) of \(y_0\). With the path ending at \(y_1\), delete its neighbours in the component. A remaining component of maximum chromatic number touches a deleted vertex by connectivity. Append that vertex and retain the component. Repeat once more and append a last neighbour from the nonempty remainder. Each deletion costs at most one colour. The retained component always misses the path before its last vertex, so the five vertices induce a path. Private parents extend it as in Section~\ref{sec:packing}. For equality, attach one pendant to each vertex of a five-cycle and take the cycle for \(Y\). The cycle vertices in a connected induced tree form an interval of at most four vertices, with at most two internal positions available for branching.
+\end{proof}
+
+\begin{lemma}\label{lem:markedtf}
+Let \(Z\) be vertex-critical and triangle-free with \(\chi(Z)>2\), and let \(Q\ne\varnothing\) be stable. Some \(r\in Q\) roots a length-two fork in \(\{r\}\cup (Z-Q)\).
+\end{lemma}
+\begin{proof}
+Write \(H=Z-Q\). Two neighbours \(s,w\) of \(r\) in \(H\) are nonadjacent. If their open neighbourhoods in \(H\) differ, a distinguishing vertex \(t\) sees, say, \(s\), misses \(w\), and misses \(r\) by triangle-freeness. This gives \(r-s-t,r-w\). At every unsuccessful root the neighbours therefore lie in one class of equal open neighbourhoods, if there are any neighbours. Colour \(H\) from a palette of \(\chi(Z)-1\) colours, first restricting to one representative per such class and then copying back. If every root fails, each sees at most one colour. At least two colours are available, and \(Q\) is stable, so the colouring extends to \(Z\), contradicting criticality.
+\end{proof}
+
+\begin{proof}[Two-ball inequality in Theorem~\ref{th:triangle}]
+Fix \(v\), let \(C=N(v)\), and let \(Y\) be the exact distance-two layer. Suppose \(\chi(Y)>15\). The stable set \(C\) covers \(Y\) by stable traces. Reserve two distinct parents \(p,q\), and delete their neighbours from \(Y\) at cost at most two. Repeatedly remove one of two vertices having equal open neighbourhoods in the remaining graph. Each deletion preserves chromatic number by copying back a colour. The resulting \(H\) has \(\chi(H)>13\) and is still covered. By Lemma~\ref{lem:private}, some parent \(c\) has two neighbours in \(H\). They have different neighbourhoods there, giving the fork \(c-x-z,c-y\) by the preceding distinguishing-vertex argument.
+
+Delete the four open neighbourhoods of \(c,x,y,z\) from \(H\), including the three layer vertices themselves. The remainder \(R\) has \(\chi(R)>9\). A parent \(a\) missing \(x,y,z\) sees at most one vertex of \(R\). Indeed two such vertices are nonadjacent and give two leaves at \(a\) on the spine \(a-v-c-x-z\), with \(p\) at \(v\) and \(y\) at \(c\). The parents are stable, \(p\) misses \(H\), and \(R\) misses the original fork. These facts exclude all chords.
+
+By Lemma~\ref{lem:private} the part so covered costs at most three. The rest costs more than six and is covered by parents seeing \(x,y\), or \(z\). For some \(h\in\{x,y,z\}\), parents seeing \(h\) cover a set of chromatic number greater than two in \(R\). Choose there a vertex-critical induced \(Z\) of chromatic number greater than two. Take a parent \(a'\) seeing \(h\) and touching \(Z\). Apply Lemma~\ref{lem:markedtf} with \(Q=N_Z(a')\), obtaining \(r-s-t,r-w\) with only \(r\) in \(Q\). On the spine \(v-a'-r-s-t\), attach \(p,q\) at \(v\), \(h\) at \(a'\), and \(w\) at \(r\). The reserved parents miss \(H\), the vertex \(h\) misses \(R\), and \(v\) misses its second layer. This is an induced \(T_9\). Consequently \(\chi(Y)\le15\). The centre can share a colour with \(Y\) and \(C\) costs one further colour, giving 16, also when \(Y\) is empty.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[edge,x=.65cm,y=.64cm]
+\foreach \height/\lone/\ltwo/\lthree/\lfour/\lfive/\uone/\done/\utwo/\uthree in
+ {2.6/a/v/c/x/z/u_1/u_2/p/y,0/v/{a'}/r/s/t/p/q/h/w}{
+\begin{scope}[shift={(0,\height)}]
+\draw (0,0)--(4,0) (-.64,.68)--(0,0)--(-.64,-.68) (1,0)--(1,.76) (2,0)--(2,.76);
+\foreach \x/\n in {0/\lone,1/\ltwo,2/\lthree,3/\lfour,4/\lfive}{
+\node[v] at (\x,0) {}; \node[tag,below] at (\x,-.2) {$\n$};}
+\foreach \x in {0,1,2}{\node[branch] at (\x,0) {};}
+\foreach \xx/\yy/\ll in {-.64/.68/\uone,-.64/-.68/\done,1/.76/\utwo,2/.76/\uthree}{
+\node[tip] at (\xx,\yy) {}; \node[tag,left] at (\xx-.10,\yy) {$\ll$};}
+\end{scope}}
+\begin{scope}[shift={(7,-.2)}]
+\foreach \y/\n in {3.2/S,1.68/L_1,0/L_2}{\node[tag,left] at (-.52,\y) {$\n$};}
+\foreach \x/\i in {0/0,1.8/1,3.6/2,5.4/3}{
+\draw (\x,3.2)--(\x,0);
+\node[branch] at (\x,3.2) {}; \node[tag,above] at (\x,3.32) {$b_{\i}$};
+\node[v] at (\x,1.68) {}; \node[tag,right] at (\x+.15,1.68) {$p_{\i}$};
+\node[tip] at (\x,0) {}; \node[tag,below] at (\x,-.2) {$x_{\i}$};}
+\draw (0,0)--(5.4,0);
+\draw[dashed,inkblue] (3.6,1.68)--(0,0);
+\node[font=\scriptsize] at (2.55,-.94) {$p_2x_0\in E\ \Longrightarrow\ b_0\prec b_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the two uses of \(v\). In the upper copy \(u_1,u_2\) lie in the residual set. In the lower copy \(p,q\) were reserved before that set was chosen. Right, four positions on a centre-rainbow path. The dashed contact illustrates earliest assignment.}\label{fig:swap}
+\end{figure}
+
+\section{A bound on the number of pages of a book}\label{sec:book}
+At clique cap three, a parent can meet the predecessor of its own path vertex. Indeed, on an arbitrarily long path let \(p_i\) see just \(x_i\) and its predecessor, when present, and give \(p_i\) a private pendant centre. In the natural order \(b_i\) is the earliest eligible centre of \(x_i\). The neighbours of \(x_i\) are covered by the two cliques \(\{x_{i-1},p_i\}\), \(\{x_{i+1},p_{i+1}\}\), with the evident changes at the ends. Each parent also has its neighbours covered by two cliques. The entire graph is claw-free. Lengthening the path alone can therefore never restore the missing condition. We use the bounded number of pages precisely to remove these immediate contacts.
+
+Put \(u=D+1\), \(k=\tau=D+2\). If \(D(G)\le D\), then every open neighbourhood has maximum degree at most \(D\), every closed one-ball costs at most \(\tau\), and \(\omega(G)\le k\). Let a stable set \(P\) cover a disjoint set \(Y\). In any order of \(P\), assign each \(x\in Y\) its earliest neighbour \(p(x)\in P\). Each fibre costs at most \(u\). Colour the fibres with aligned palettes and, on \(Y\), draw an arc \(x\to y\) when \(xy,p(x)y\in E(G)\). There are at most \(D\) arcs out of \(x\), since \(y\) is a common neighbour of \(x,p(x)\). The underlying graph on any \(m\) vertices has at most \(Dm\) edges. It is \(2D\)-degenerate and hence \((2D+1)\)-colourable. Refine the fibre shades by this colouring. A parent-rainbow induced path in one resulting part has distinct parents missing both immediate path neighbours. All further incidences obey the order rule. Consequently a set \(Y\) with
+\begin{equation}\label{eq:W}
+              \chi(Y)>W_s,\qquad W_s=u(2D+1)R_s(k),
+\end{equation}
+provides \(s\) such positions. Here the parents are available even if they share a centre. This observation applies to every restriction and every stable subfamily covering it.
+
+\begin{lemma}\label{lem:rows}
+Consider an induced path with distinct stable parents satisfying the diagonal, immediate-miss and order conditions of Section~\ref{sec:packing}, with no centres required.
+On seven positions, for either specified target \(A_{10}\) or \(B_{10}\), there is a copy of the target or a parent with a length-two fork into the path. On \(6D+16\) positions in a graph with \(D(G)\le D\), there is a copy of \(A_{10}\) or a parent with a length-three fork into the path.
+\end{lemma}
+\begin{proof}
+If an interior \(p_i\) sees a second \(x_j\), extend \(p_i-x_i\) by the path edge going away from \(x_j\). The vertex \(x_j\) gives the extra leaf. Otherwise the three required private interior parents on \(P_7\) give the target.
+
+For the second assertion put \(n=6D+16\) and assume no long fork occurs. A position is \emph{nonprivate} if its parent has a second contact. Let \(A\) be the path indices in such a parent's row. Its extremes differ by at least two. If \(\min A\ge2\), extend from the first contact by two path edges to the left and use the last contact as leaf. The reflected argument gives
+\(\min A\le1,\ \max A\ge n-2\). Also \(A\) meets every path edge. Indeed, a run of at least two misses has a boundary contact followed by two misses in one direction. That triple and its path neighbours occupy at most five consecutive positions. At least one extreme contact lies outside those positions and supplies a compatible leaf.
+
+Two nonprivate positions cannot be at distance two. Both parents miss the intermediate vertex, so covering every edge requires each to see the other's diagonal, a violation of strict order. Mark the earliest \(D+1\) nonprivate positions in the centre order, or all of them if there are fewer. In the interval of indices \(1,\ldots,n-4\) some six consecutive positions are unmarked. Indeed \(e\le D+1\) marks with runs of at most five unmarked positions account for at most \(6e+5<n-4\) indices. Three consecutive private positions \(j,j+1,j+2\) in this interval give \(A_{10}\) on \(x_{j-1},\ldots,x_{j+5}\) with the corresponding parents. We may therefore choose a nonprivate position in each half of the six-position run. In particular all \(D+1\) marks were made.
+
+Every marked row misses the diagonals of the later nonprivate positions. Since it meets every path edge, two such positions cannot be adjacent. Distance two was already excluded. Successive nonprivate positions within the run differ by at most three, or three consecutive private positions intervene. There is thus a pair \(i,i+3\). Each marked parent misses these endpoints and sees both \(x_{i+1}\) and \(x_{i+2}\). This gives \(D+1\) pages on the same edge, a contradiction.
+\end{proof}
+
+The finite row counts give a check on the two different orders used in this argument. At lengths \(8,10,12,14\) the numbers of admissible nonprivate rows are \(312,1526,7156,32754\). Among these, \(64,198,598,1774\), respectively, avoid the length-three fork. The construction checker also enumerates position profiles and choices of early marks for \(D=0,1,2\). The counting argument of Lemma~\ref{lem:rows} applies to every \(D\).
+
+\subsection*{A two-ball for each extension}
+We need one result on marked sets. By the equipment lemma of Chudnovsky, Scott and Seymour \cite[Lemma~2.6]{distant}, for every \(a,d,\tau\) there is \(E_d(a,\tau)\) with the following property. If \(\chi^1(Z)\le\tau\), \(\chi(Z)>E_d(a,\tau)\), \(\chi(Q)\le a\), and \(\chi(Z-Q)<\chi(Z)\), there is \(r\in Q\) with an induced length-\(d\) path starting at \(r\) outside \(Q\) except at \(r\), and an additional neighbour outside \(Q\) missing the rest of that path. The same equipment supplies \(d\) pairwise nonadjacent neighbours outside \(Q\). We need the path with its one compatible leaf here, and the stable neighbours separately in Section~\ref{sec:slices}. Set \(E=E_3(\tau,\tau)\), increasing it to at least one.
+
+\begin{proposition}\label{prop:booklocal}
+For \(T=A_{10}\) or \(B_{10}\) and \(D(G)\le D\), a \(T\)-free graph satisfies \(\chi^2(G)\le t\), where
+\[
+ M=\max\{2u,W_{6D+16},W_7,5\tau+W_7+4E\},\qquad
+ t=1+u+u(3\tau+M).
+\]
+\end{proposition}
+\begin{proof}
+Fix \(v\), colour \(N(v)\) with \(u\) colours, and let \(P\) be one stable class. Let \(Y\) be the vertices in the second layer that \(P\) covers. Suppose \(\chi(Y)>3\tau+M\). Reduce \(P\) to an inclusion-minimal cover of \(Y\). Each parent costs at most \(u\) on \(Y\), so choose two distinct parents \(p_0,q_0\). Minimality gives \(p_0\) a private neighbour \(w_0\in Y\) missing all other retained parents. Remove from \(Y\) the closed neighbourhoods of \(p_0,q_0,w_0\). The remaining \(H\) has \(\chi(H)>M\) and is covered by the other parents.
+
+Take \(\ell=3\) for \(A_{10}\) and \(\ell=2\) for \(B_{10}\). By \eqref{eq:W} and Lemma~\ref{lem:rows}, a parent \(c\) roots a length-\(\ell\) fork with the set \(J\) of its other \(\ell+1\) vertices in \(H\). Delete from \(H\) the closed neighbourhoods of \(c\) and the members of \(J\). The residual \(R\) has \(\chi(R)>W_7+4E\).
+
+Consider the part covered by retained parents missing \(J\). If it costs more than \(W_7\), the same argument on seven positions, using just those parents, gives a second parent \(a\) with a length-two fork there. The forks meet no edges between them. Join their roots through \(v\), put \(q_0\) at \(v\) as its leaf, and shorten the long arm at \(a\) to length one for \(A_{10}\). For \(B_{10}\) keep its two edges. We have used \(a,v,c\) as the three branching vertices. Stability of the parents, the definition of \(R\), and \(a\)'s avoidance of \(J\) give all the nonedges, while \(q_0\) misses \(H\). This is the excluded tree.
+
+The remaining part costs more than \(4E\) and is covered by parents seeing \(J\). Since \(|J|\le4\), for some \(h\in J\) those parents seeing \(h\) cover a subgraph of \(R\) costing more than \(E\). Take a vertex-critical induced \(Z\) there above this threshold and a parent \(p\) seeing \(h\) and touching \(Z\). Mark \(Q=N(p)\cap V(Z)\). This nonempty set costs at most \(u\), and criticality makes its deletion drop the chromatic number. Equipment, truncated if necessary, gives a length-\(\ell\) fork at \(r\in Q\) with its other vertices in \(Z-Q\). Now use \(v,p,r\) as the branching vertices. At \(v\) take leaf \(q_0\) and arm \(v-p_0\) for \(A_{10}\), or \(v-p_0-w_0\) for \(B_{10}\). At \(p\) take leaf \(h\), and at \(r\) take its fork. The tip \(w_0\) misses the other retained parents and all selected vertices of \(H\). Also \(h\) misses \(Z\), and \(p\) misses the unmarked vertices of the fork. The layer distances and the reservation exclude the remaining chords. This second induced copy is a contradiction. Thus \(\chi(Y)\le3\tau+M\). Sum over the \(u\) classes and add the centre and its neighbours.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:book}]
+For either extension, take the maximal packing and layers of Section~\ref{sec:packing}. In \(L_1\), colour each centre neighbourhood with \(u\) aligned shades. Within a shade the centre map is proper. A centre-rainbow six-vertex induced path extends by its last private centre to a \(P_7\), and three further private centres give the prescribed leaves. Thus \(\chi(L_1)\le uR_6(k)\). For a stable class \(P\) of a colouring with this bound, choose earliest eligible centres and witnesses for its covered part of \(L_2\). By Proposition~\ref{prop:booklocal}, \(t\) aligned shades suffice for the centre fibres. Refine by a \((2D+1)\)-colouring of the conflict edges \(xy\) with \(p(x)y\) or \(p(y)x\) present, using the outdegree count above. In each resulting part, an induced centre-rainbow path supplies the configuration of Lemma~\ref{lem:finite}, including the two immediate misses. It follows that one may take
+\begin{equation}\label{eq:bookbound}
+  B_T(D)=1+uR_6(k)+uR_6(k)\,t(2D+1)R_{n_T}(k),
+\end{equation}
+where \(n_A=11,\ n_B=13\) and \(n_B=11\) suffices for \(D=0\). A \(T_9\)-free graph excludes \(A_{10}\) as well, proving the remaining case.
+\end{proof}
+
+\section{The periodic strip and the two tree censuses}\label{sec:strip}
+The sharp finite forcing lengths still allow arbitrarily long paths. To determine whether longer paths force longer handles, it is necessary to rule out copies that move away from their apparent position on the spine. A strip of squares permits a description of every possible triple of consecutive branching vertices.
+
+\begin{proof}[Proof of Theorem~\ref{th:strip}]
+Start with the bi-infinite path on \(x_i\), all edges \(x_ip_i,p_ib_i\), and exactly the additional edges \(p_{2j}x_{2j-2}\). On each finite interval take the induced restriction to its positions. The natural order works. Colour each \(p_i\) opposite to \(x_i\) and each \(b_i\) like \(x_i\) in the parity colouring of the path. The strip is bipartite.
+
+As in Figure~\ref{fig:trees}, two consecutive terminals \(A_{j-1},A_j\) have two common connectors \(v_j,w_j\), carrying pendant arms of lengths two and one. Only terminals and connectors can branch in an induced tree. A branching connector must use both its terminals and its pendant edge. Suppose a connector, a terminal and another connector branch consecutively. If the connectors belong to the same square the tree contains that square. If they belong to different squares, the terminal needs a third neighbour, and either choice closes one of the two squares. Hence three consecutive branching vertices must be terminal, connector, terminal.
+
+The connector's partner in its square is now forbidden. To branch, each outer terminal must use both connectors in its other square. This forbids the terminal at the far end of each outer square. All further vertices lie on the pendant arms of the five chosen connectors. There are at most two terminals, five connectors and eight pendant vertices. Each arm away from an outer branching terminal has length at most three. Thus four consecutive branch vertices are impossible, and the same holds for an arm of length four at the end of the triple. This excludes the three claimed trees and all longer handles, also in the finite restrictions. Lemma~\ref{lem:finite} supplies the positive side of the cutoff.
+\end{proof}
+
+\paragraph{Ten vertices.}
+There are two necessary tests for forcing by long ordered paths. A tree must occur in the configuration with all optional contacts absent, and it must occur in the periodic square strip. A connected ten-vertex tree has diameter at most nine. In the first configuration an edge changes position by at most one, so a window of ten positions suffices. In the second an edge changes position by at most two. Even translation puts the least index at 0 or 1 and the greatest at most 19. Exhausting induced injections in these two windows gives Table~\ref{tab:obstructions}. Trees are generated by adding one leaf in every possible position to the smaller trees. Encode a rooted tree by enclosing the sorted encodings of its child subtrees in parentheses. Induction identifies equal codes with rooted isomorphism. The least code over all roots identifies unrooted isomorphism. Every tree of order greater than one has a leaf, proving exhaustiveness.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llr@{}}\toprule
+Diagonal contacts only & Periodic square strip & Trees of order ten\\ \midrule
+Absent & Absent & 71\\
+Absent & Present & 2\\
+Present & Absent & 1\\
+Present & Present & 32\\ \midrule
+\multicolumn{2}{l}{Total} & 106\\ \bottomrule
+\end{tabular}
+\caption{Obstructions to forcing by a long path. The 74 trees in the first three rows fail a necessary test. Among the 32 survivors the forcing thresholds for \(A_{10}\) and \(B_{10}\) are given in Lemma~\ref{lem:finite}.}\label{tab:obstructions}
+\end{table}
+
+\paragraph{Through nine vertices.}
+The same generator produces \(1,1,1,2,3,6,11,23,47\) trees at orders 1 through 9. The following predicates specify the comparison with earlier work. A subdivided star has at most one branching vertex. Try deleting a leaf to test the extra-leaf family, and deleting an edge to test for two path components. At each candidate root, follow each branch to its first split. A broom requires all children of that split to be leaves. A path branch of length at most three, or a broom splitting at distance one or two, occurs in a length-one/two multibroom. Allowing arbitrary path lengths with at most one splitting broom of arbitrary length tests the star-plus-subdivided-star family. The all-path case includes subdivided stars. The predicates allow connected induced subtrees. Trimming at a terminal broom either preserves the split or leaves a path, and a subtree missing the common root lies in a single branch.
+
+For the survey's additional claim we use the centre of the radius-two template, or the distinguished Kierstead--Zhu root, as the attachment vertex. Allow one exceptional broom of arbitrary length and require the remaining branches to form a rooted radius-two tree or a rooted Kierstead--Zhu tree. In the former case paths have length at most two and splits occur at distance one. In the latter case paths have length at most three and splits occur at distance two. The distinction about the root matters. If attachment at an arbitrary vertex of a radius-two core were allowed, deleting \(z_4,z_5\) from \(T_9\) would give such a core, and the edge \(z_4z_5\) could be joined back at the noncentral vertex \(z_3\). The published predicates include every tree of order below nine and 46 at order nine. The canonical code of the remaining tree equals that of \(T_9\), which also fails the survey predicate. This is a census relative to the specified families.
+
+\section{Local colouring and the first open clique cap}\label{sec:local}
+With triangles present, failure to find a fork no longer makes two neighbours false twins. It still determines how every vertex outside a trace sees certain subsets of the trace. To use these restrictions for many parents at once, we need a single colouring that is optimal on each of the corresponding subsets.
+
+\subsection*{Modules and marked forks}
+A set \(M\) is a \emph{module} of \(H\) if every vertex of \(H-M\) is complete or anticomplete to \(M\). A co-component is a connected component of the complement. Co-components of a graph are pairwise complete in the graph.
+\begin{lemma}\label{lem:modules}
+Every finite graph \(H\) has a proper \(\chi(H)\)-colouring using precisely \(\chi(M)\) colours on every nonempty module \(M\), simultaneously. If \(r\) is exterior to \(H\) and \(U=N_H(r)\), there is no length-two fork from \(r\) into \(H\) if and only if every co-component of \(H[U]\) is a module of \(H\).
+\end{lemma}
+\begin{proof}
+Induct on \(|H|\) for the colouring assertion. In a disconnected graph, a module meeting two components contains each component it meets, since an edge across its boundary within one component would distinguish two members of the module. Colour the components recursively using nested initial palettes. A module spanning components uses the maximum of their respective chromatic numbers. In a graph with disconnected complement the same module observation applies to the complement. Use disjoint palettes on the co-components, whose chromatic numbers add.
+
+Suppose \(H\) and its complement are connected, with \(|H|\ge2\). Intersecting modules have modular union. If two distinct maximal proper modules \(A,B\) intersect, they cover \(H\). All pairs between \(A-B,A\cap B,B-A\) have one common adjacency value. Indeed every member of \(A-B\) is uniform on \(B\) and every member of \(B-A\) is uniform on \(A\). This contradicts connectivity of \(H\) or its complement. Hence the maximal proper modules partition \(H\), and two distinct parts are complete or anticomplete. In any optimal colouring, complete parts have disjoint palettes. Recolour each part recursively using a subset of its old palette. Every proper module lies inside a part, so the colouring has the required property. Singletons and the empty graph give the initial cases.
+
+For the second assertion, a vertex \(z\in H-U\) mixed on a co-component of \(H[U]\) changes adjacency across a nonedge \(xy\) on a complement path in that co-component. After interchanging \(x,y\) we have \(r-x-z,r-y\) induced. A different co-component of \(U\) is complete to the first. These are all possible distinctions. Conversely a fork supplies such a distinguishing vertex and nonedge.
+\end{proof}
+The usual modularly minimal colouring assertion is formulated for strong modules \cite{modules}. The nested palettes above also treat modules that cross children in a disjoint union. In particular a join of modules uses exactly its chromatic number in this one colouring.
+
+\begin{lemma}\label{lem:marked}
+If \(Z\) is vertex-critical, \(\chi^1(Z)\le\tau\), \(\chi(Z)>\tau(\tau+1)\), and \(\varnothing\ne Q\subseteq V(Z)\) costs at most \(\tau\), some \(r\in Q\) roots a length-two fork with all other vertices in \(Z-Q\).
+\end{lemma}
+\begin{proof}
+Colour \(Z-Q\) as in Lemma~\ref{lem:modules}, with a palette of \(\chi(Z)-1\) available colours. If every \(r\) fails, its trace is a join of modules, and so uses at most \(\tau\) colours. Split \(Q\) into at most \(\tau\) stable classes. Give each its own group of \(\tau+1\) palette colours. Every vertex can choose an unused colour in its group. This colours \(Z\) with fewer than \(\chi(Z)\) colours.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+The case \(\tau\le1\) is immediate. Put \(k=\tau\ge2\), so \(\omega(G)\le k\). First consider \(Y\) covered by stable exterior parents each with at most \(k-1\) neighbours in \(Y\). Choose a parent for each \(x\), and draw arcs from \(x\) to every other vertex seen by that parent, including nonneighbours of \(x\). Outdegree is at most \(k-2\), so the underlying graph is \((2k-4)\)-degenerate. On each of \(2k-3\) stable colours its chosen parents are private. A six-vertex induced path in such a class, with private parents added at positions \(1,2,3\), gives \(T_9\). A connected graph of chromatic number greater than \(2+5\tau\) and \(\chi^1\le\tau\) contains an induced \(P_6\). To obtain it, start with the open-neighbourhood deletion of Lemma~\ref{lem:private}, make three further reservoir deletions at cost at most \(\tau\) apiece, and append a neighbour in the nonempty last component. We obtain
+\[
+ \chi(Y)\le U=(2k-3)(2+5\tau).
+\]
+Define \(d=\tau(\tau+1),\ M=U+4\tau+3d+1,\ B=2\tau+\max\{k\tau,\tau M\}\). We show that \(f(\tau)=\tau+\tau B\) suffices. At a vertex \(v\), a second layer of cost greater than \(\tau B\) would contain a set of cost greater than \(B\) covered by one stable class \(C\) of a colouring of \(N(v)\). Reserve two distinct parents \(p,q\) and delete their neighbours at cost at most \(2\tau\). The trace of one parent costs at most \(\tau\), so there were enough parents. A component \(J\) of the remainder has cost greater than \(k\tau\) and \(\tau M\).
+
+The complement of \(J\) is connected. Otherwise \(J\) is a join of at most \(k\) co-components, each contained in the neighbourhood of a vertex from another one. By the proof of Lemma~\ref{lem:modules}, the maximal proper modules partition \(J\). Each lies in an exterior neighbourhood since \(J\) is connected. Choose one representative from each, obtaining \(H\). An internal colour and a representative colour colour all of \(J\), so \(\chi(H)>M\). Moreover \(H\) has no nonsingleton proper module, since lifting one to the union of its parts contradicts maximality.
+
+No parent sees all of \(H\), since \(\chi(H)>\tau\). In the absence of a fork from a parent, each co-component of its proper trace is a singleton by Lemma~\ref{lem:modules} and the choice of \(H\). Its trace is then a clique of size at most \(k-1\). Were this true for all parents, the bound \(U\) would apply. Choose therefore a fork \(c-x-z,c-y\) into \(H\). Delete from \(H\) the four closed neighbourhoods of \(c,x,y,z\). The remainder \(R\) costs more than \(U+3d\).
+
+A parent \(a\) missing \(x,y,z\) sees a clique in \(R\), since two nonadjacent neighbours would give the first copy in Figure~\ref{fig:swap}, with \(p\) at \(v\). Its trace has size at most \(k-1\), so all such parents together cover cost at most \(U\). Some \(h\in\{x,y,z\}\) therefore has parents seeing it that cover a set of cost greater than \(d\) in \(R\). Choose a vertex-critical \(Z\) there with \(\chi(Z)>d\), and a parent \(a'\) seeing \(h\) and touching \(Z\). Its nonempty trace \(Q\) costs at most \(\tau\). Lemma~\ref{lem:marked} supplies \(r-s-t,r-w\) with \(r\in Q\) and \(s,t,w\in Z-Q\). The second copy in Figure~\ref{fig:swap} has spine \(v-a'-r-s-t\) and leaves \(p,q,h,w\). The reserved parents miss \(H\), \(h\) misses \(R\), and \(p,q,a'\) are stable. This proves the local bound.
+
+A hereditary class is 2-controlled if some nondecreasing \(\phi\) satisfies \(\chi(J)\le\phi(\chi^2(J))\) throughout the class. Induct on the clique cap among its \(T_9\)-free members. Open neighbourhoods have smaller clique cap, so their chromatic numbers are bounded by induction. The first assertion bounds \(\chi^2\), and applying \(\phi\) finishes the induction.
+\end{proof}
+
+\subsection*{Packing whole books}
+At cap three, Theorem~\ref{th:triangle} applies inside every open neighbourhood of a \(T_9\)-free graph. Theorem~\ref{th:local} then gives an unconditional two-ball bound there. The global question first remains when arbitrarily many independent pages can lie on an edge. In unrestricted \(K_4\)-free graphs, a general reduction to a highly chromatic induced triangle-free graph is impossible by the construction of Carbonero, Hompe, Moore and Spirkl \cite{chms}.
+
+Write \(B_9(D)\) for the bound in Theorem~\ref{th:book}. If \(J_D\) is the spanning subgraph formed by edges on more than \(D\) triangles, then \(\chi(G)\le B_9(D)\chi(J_D)\) for \(T_9\)-free \(G\). Within each colour class of \(J_D\), every remaining edge already had multiplicity at most \(D\) in \(G\). A packing gives more information about where the remaining high chromatic number must occur.
+
+\begin{proposition}\label{prop:packingbooks}
+Suppose \(G\) is \(T_9\)-free with \(\omega(G)\le k\), \(k\ge3\), all open neighbourhoods \(u\)-colourable, and \(\chi^2(G)\le t\). Fix \(m\ge2\), put \(q=m+2\), and take any maximal packing of induced \(m\)-page books at pairwise distance at least three. Put
+\[
+ D_0=\Ram(k-1,m)-1,\qquad C=q(1+uR_5(k)).
+\]
+The vertices at distance at least three from the packing cost at most \(B_9(D_0)\). Its first two layers \(L_0\cup L_1\) cost at most \(C\). On any aligned shade \(H\) of the second-distance layer defined below, its conflict graph \(F\) satisfies
+\begin{equation}\label{eq:conflicts}
+       \chi(F[W])\le\chi(G[W])\le R_{11}(k)\chi(F[W])
+                        \qquad(W\subseteq H).
+\end{equation}
+In particular, a bound \(\lambda\) for these conflict chromatic numbers gives
+\(\chi(G)\le B_9(D_0)+C+Cqt\lambda R_{11}(k)\).
+\end{proposition}
+\begin{proof}
+By maximality the distant part, including components missed by the packing, contains no such book. The common neighbourhood of an edge has clique number at most \(k-2\), so Ramsey's theorem bounds its order there by \(D_0\). Number the vertices of each packed book from \(1\) to \(q\). The representatives of one fixed number form a distance-three packing and extend to a maximal vertex packing. Within each centre neighbourhood use \(u\) aligned colours. The private-centre \(P_5\) argument of Section~\ref{sec:packing} bounds the whole first layer by \(uR_5(k)\), independently of triangles elsewhere. Its union with the centres costs at most \(1+uR_5(k)\). Summing over representatives gives \(C\).
+
+Each \(p\in L_1\) touches exactly one book. Fix a stable class \(P\) of \(L_1\), order the books, and assign each \(x\in L_2\) covered by \(P\) to its earliest eligible book, choosing one parent \(p(x)\in P\) in contact with that book. A book fibre lies in \(q\) two-balls. Align \(qt\) shades over the fibres. In one shade join \(x,y\) in \(F\) when \(xy\) is an edge and one chosen parent sees the other vertex. On any stable set of \(F\), an induced path with distinct book labels has no immediate parent contacts. For each of its parents use any neighbour in its own book as the pendant centre. Other books and their parents miss that vertex, and \(L_2\) misses all books. Earliest assignment controls all off-diagonal edges. By Lemma~\ref{lem:finite} a book-rainbow \(P_{11}\) is impossible. The book map is proper in the shade, so each stable set of \(F\) costs at most \(R_{11}(k)\) in \(G\). This proves \eqref{eq:conflicts}. The first inequality follows from edge inclusion. Sum over the stable classes and the shades.
+\end{proof}
+In particular, at the first open cap a hypothetical sequence with unbounded \(\chi\) would have unbounded maximum shade conflict number for every choice of the packings, at each fixed \(m\). For single-vertex centres the same proof gives \eqref{eq:conflicts}. Each conflict can be directed from the vertex whose parent sees the other, necessarily towards an earlier centre. At cap three its out-neighbours form a stable set. The next two examples show what can still occur.
+
+\paragraph{A 27-vertex example.}
+Label \(T_9\) by \(0,\ldots,8\), with edges \(01,12,23,04,05,16,27,38\). Take this tree on \(x_0,\ldots,x_8\) and add \(x_0x_2\). Supply independent parents \(p_i\), private centres \(b_i\) as in Section~\ref{sec:packing}, and the diagonal edges. For each tree edge \(ij\) with \(i<j\), join \(p_j\) to \(x_i\). In the natural order the earliest parent for \(x_i\) is \(p_i\), all fibres are singletons, and the conflict graph on their common shade is exactly \(T_9\). The chord \(x_0x_2\) has neither designated witness. The host is \(K_4\)-free. Each parent sees a clique on the base, and the base is a tree with one added chord. At each \(x_j\) for \(j\ge3\), the neighbours are covered by at most two cliques, one for each incident tree edge together with its witnessing parent. No parent can branch in an induced tree either. The only possible three branching vertices, \(x_0,x_1,x_2\), form a triangle. Thus the host excludes \(T_9\).
+
+\begin{proposition}\label{prop:groetzsch}
+For every \(m\ge1\) there is a four-colourable, \(K_4\)-free, \(T_9\)-free graph with a maximal vertex packing giving a shade with \(\chi(F)=4\) and \(\delta(F)\ge m\). Another starting centre makes every second-layer conflict graph edgeless for every maximal extension of that packing.
+\end{proposition}
+\begin{proof}
+Take the Gr\"otzsch graph \(M=M(C_5)\), with cycle \(0,\ldots,4\), independent twins \(5+i\) adjacent to the two cycle neighbours of \(i\), and apex 10 adjacent to the twins. On base vertices \(x_i\) take \(M\) plus edges
+\[
+        02,\ 03,\ 05,\ 07,\ 08,\ (0,10),\ 19,\ 46 .
+\]
+Give each stable parent \(p_i\) a pendant centre \(b_i\). The following are its entire base traces.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+i&N_X(p_i)&i&N_X(p_i)\\ \hline
+0&0&6&0,6\\
+1&0,1&7&1,4,6,7,9\\
+2&1,2,4,6,7,9&8&1,2,3,4,6,8,9,10\\
+3&1,2,3,4,6,7,9,10&9&0,9\\
+4&0,4&10&1,4,6,7,9,10\\
+5&1,2,4,5,6,7,9,10&&
+\end{array}
+\]
+Order the centres by \(0,1,6,4,9,7,10,2,3,5,8\). In each column \(i\) the first incident row is \(i\). Reconstructing the conflicts yields precisely \(M\). The checker exhausts induced embeddings and proper colourings in this 33-vertex graph, verifying \(T_9\)- and \(K_4\)-exclusion and a four-colouring. For the lower bound, in a three-colouring of \(M\) recolour each original vertex of the apex colour with its twin's colour. The cycle would have a proper two-colouring.
+
+Replace each \(x_i\) with \(i\in U=\{0,1,3,4,5,6,7,9\}\) by \(m\) independent twins, retaining all external adjacencies. Cliques project injectively and the colouring pulls back. The only false-twin pair in \(T_9\) consists of the two leaves at \(a\). A copy with a repeated bag would therefore project, after deleting one repeated leaf, to the eight-vertex tree with the surviving leaf at an index in \(U\). The checker tests all eight pinned embeddings in the original host and finds none. An injectively projecting copy is excluded there as well. The old packing, orders and shades lift. Its conflict graph is the specified stable blowup of \(M\). Every vertex of \(M\) has a neighbour in \(U\), yielding the minimum degree, and the copy of \(M\) gives the lower chromatic bound. In fact every base index is incident with an edge whose common neighbourhood contains an index in \(U\), giving at least \(m\) triangles within the expanded base on such an edge.
+
+Instead start with one copy of \(x_0\). It sees every other base index. Remaining copies of \(x_0\) have only neighbours adjacent to the starting copy, so are isolated if they enter the second layer. Among the old parents and centres the only possible edges are pendant edges, which belong to no triangle. Every conflict requires a triangle. Adding centres cannot move a neighbour of the starting centre into the second layer. This proves the assertion for every extension and all witness choices.
+\end{proof}
+
+Table~\ref{tab:limits} records which steps of the ordinary argument the examples constrain.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Construction & Consequence\\ \midrule
+Ten positions, stable traces & Avoids all three trees on 30 vertices\\
+Twelve positions, unrestricted traces & Avoids \(B_{10}\) on 36 vertices\\
+Bipartite periodic strip & Avoids \(C(3,4),\combT_4,\combT_5\) at every length\\
+Chorded base on 27 host vertices & Conflict graph is \(T_9\) in a \(T_9\)-free host\\
+Stable blowups of the 33-vertex host & \(\chi(F)=4,\ \delta(F)\ge m\) for one packing\\
+Same blowups, initial centre \(x_0\) & Every resulting conflict graph is edgeless\\
+\bottomrule\end{tabular}
+\caption{Sharpness of the path thresholds and limits of conflict-graph arguments.}\label{tab:limits}
+\end{table}
+
+\section{Stable weight and the short fork}\label{sec:weight}
+For a nonnegative vertex weight write \(w(X)=\sum_{v\in X}w(v)\), set \(w(G)=w(V(G))\) and let \(\alpha_w(G)\) be the largest weight of a stable set. The fractional chromatic number is the minimum total mass of a nonnegative weighting of the stable sets giving each vertex coverage at least one. Equivalently,
+\[
+ \chi_f(G)=\max\{w(G): w\ge0,\ w(I)\le1\ \text{for every stable set }I\}
+\]
+by finite linear programming duality. We seek an induced subgraph carrying a constant fraction of the weight and admitting a bounded ordinary colouring. This allows different choices of the subgraph for different weights.
+
+\subsection*{Colouring the retained slices}
+\begin{lemma}\label{lem:slicepalette}
+Let \(X_1,\ldots,X_t\) be an ordered partition into stable sets. Write \(H_i\) for the graph on the later sets. Fix \(D_*\ge1\). Assume for each slice either that every \(x\in X_i\) has at most \(D_*\) neighbours in \(H_i\), or that for each such \(x\), \(N_{H_i}(x)\) is a join of modules of \(H_i\). Allow the empty join. Put
+\[
+ F(0)=0,\quad F(1)=1,\qquad F(s)=\max\{D_*+1,F(s-1)+1\}\quad(s\ge2).
+\]
+Every induced subgraph with clique number at most \(s\) is \(F(s)\)-colourable.
+\end{lemma}
+\begin{proof}
+Both conditions survive restriction, since the nonempty intersections of old modules with the remaining vertices are modules. Induct backwards over the slices, simultaneously for all restrictions and clique caps \(s\). The cases \(s\le1\) are immediate. For a restriction meeting \(X_i\), the later graph \(H\) can be coloured with \(F(s)\) colours. In the first case each new vertex has an available colour. In the second colour \(H\) by Lemma~\ref{lem:modules}. The trace of each new vertex has clique number at most \(s-1\), hence chromatic number at most \(F(s-1)\) by the induction on the later graph. Since its module parts are mutually complete, it uses exactly this trace's chromatic number of colours. Since the new vertices form a stable set, each can choose its own missing colour.
+\end{proof}
+
+\subsection*{A weighted deletion}
+Let a fixed tree of order \(h\ge2\) be specified as a list of branches attached to a common root. A branch includes its attachment edge. We first give the selection argument for an arbitrary such list. It refines the protected-neighbourhood argument used for multibrooms in \cite[\S3]{nearlinear}. The point of retaining a whole stable set at a failed branch is that its vertices must all avoid the same rooted pattern in the same remaining graph.
+
+\begin{lemma}\label{lem:peel}
+Suppose a positive-weight induced graph \(J\) excludes the glued tree, \(\omega(J)\le k\), and every induced subgraph of clique number at most \(k-1\) has a stable set of weight at least its total weight divided by \(d\ge1\). Put \(\Delta=\max_v w(N_J(v))\). One can either retain a single vertex and delete its neighbours at total cost at most \((1+4hd)\) times its weight, or find a root \(b_0\), a guard set \(K\ni b_0\), and a nonempty stable set \(X\) disjoint from \(K\) such that
+\[
+ w(K)\le(6h+2)\Delta,\qquad
+ w(X)\ge\Delta/(2d),\qquad w(K\cup X)\le2(6h+4)d\,w(X).
+\]
+In \(J'=J-(K-\{b_0\})\) the neighbours of \(b_0\) are exactly \(X\), and one prescribed branch cannot be induced at \(b_0\). In particular, each \(x\in X\) fails to root the component of that branch beyond \(b_0\) with its remaining vertices in \(H=J-(K\cup X)\).
+\end{lemma}
+\begin{proof}
+For \(\Delta=0\) retain any vertex. Otherwise choose a maximizing \(b_0\), and in its neighbourhood a stable \(S\) of weight \(s\ge\Delta/d\). If \(w(v)\ge s/(4h)\) for some \(v\), retain \(v\) and delete \(N_J(v)\). Its total charge including \(v\) is at most \((1+4hd)w(v)\). Henceforth \(w(v)<s/(4h)\) for all \(v\).
+
+Put \(Z'=N_J(b_0)-S\), and let \(Z\) consist of vertices outside \(S\cup\{b_0\}\) seeing weight greater than \(s/(4h)\) in \(S\). Double-counting incidences gives
+\[
+ \frac{s}{4h}w(Z)\le\sum_{z\in Z}w(z)w(N_J(z)\cap S)
+       \le\sum_{u\in S}w(u)w(N_J(u))\le s\Delta .
+\]
+Thus \(w(Z)\le4h\Delta\) and \(w(Z')\le\Delta\). Try the branches in their specified order. Before the next attempt, let \(W\) be the union of the closed neighbourhoods of all used vertices other than \(b_0\), with \(b_0\) removed. Search for an induced branch at \(b_0\) in \(J-(Z\cup Z'\cup W)\). A successful branch joins the previous tree only at \(b_0\), with exactly its prescribed adjacencies. Fewer than \(h\) used vertices contribute to \(W\). Each has closed neighbourhood of weight at most \(2\Delta\) and meets \(S\) therein in weight at most \(s/(4h)\). For a vertex outside \(S\) this follows from the exclusion of \(Z\). A vertex in \(S\) sees only itself in its closed neighbourhood in \(S\), and has small weight. Hence \(w(W)\le2h\Delta\) and \(w(S-W)\ge s/2\).
+
+All branches cannot succeed. At the first failure set \(K=Z\cup Z'\cup W\cup\{b_0\}\) and \(X=S-W\). In \(J'\) these are exactly the surviving neighbours of \(b_0\), and \(H\) misses \(b_0\). The bounds follow since \(w(b_0),w(X)\le\Delta\) and \(s\ge\Delta/d\). A rooted copy beyond any \(x\in X\) in \(H\) would extend by \(b_0x\), contradicting failure.
+\end{proof}
+
+\begin{proposition}\label{prop:short}
+Glue at \(b\) any number of branches \(b-c\) with \(j\ge0\) leaves at \(c\), and any number of branches with edges \(bc,cx,cy,xz\). For the resulting tree \(T\), the \(T\)-free graphs have bounded \(\chi_f\) at each clique cap. For \(T_9\) the bound in Theorem~\ref{th:frac} holds.
+\end{proposition}
+\begin{proof}
+Let \(m\) be the maximum of 2 and all the leaf counts \(j\). Induct on \(k\) with \(C_1=1\), discarding zero weights. At cap \(k\ge2\), put
+\[
+ D_*=\binom{k+m-2}{k-1}-1,\qquad
+ A=2(6h+4)C_{k-1},\qquad C_k=A F(k).
+\]
+The palette function in Lemma~\ref{lem:slicepalette} uses this fixed \(D_*\) at all its arguments. A graph of clique number less than \(k\) with no stable \(m\)-set has at most \(D_*\) vertices. Indeed \(\Ram(k,m)\le\binom{k+m-2}{k-1}\) follows from the neighbour/nonneighbour recurrence and Pascal's identity.
+
+Apply Lemma~\ref{lem:peel} with \(d=C_{k-1}\). A retained singleton in its first alternative has forward degree zero. In the second alternative delete \(K\cup X\), retaining \(X\) for the final colouring. If a leaf-star branch failed, \(j>0\), and no trace \(N_H(x)\), \(x\in X\), has an independent \(j\)-set. Since the trace has clique number less than \(k\), it has size at most \(D_*\). If the short-rooted fork failed, Lemma~\ref{lem:modules} makes every trace a join of modules of the same \(H\). Thus each retained slice has one of the two required properties relative to everything still present.
+
+Repeat on the remaining induced graph. The retained sets carry weight at least \(w(G)/A\), since the deleted sets partition the vertices and each total deletion costs at most \(A\) times its retained weight. Restricting to eventual retained vertices preserves the slice conditions. Lemma~\ref{lem:slicepalette} gives \(F(k)\) colours there, hence a stable set of weight at least \(w(G)/C_k\).
+
+For \(T_9\), take at \(b\) the branches \(j=2,\ j=0\), and the short-rooted fork. Then \(h=9,m=2,D_*=k-1\) and \(F(k)=2k-2\) for \(k\ge2\). Thus \(C_k=232(k-1)C_{k-1}=232^{k-1}(k-1)!\). At cap two the retained subgraph itself is bipartite of weight at least \(w(G)/116\). Duality gives the fractional assertion. Repeatedly delete an unweighted stable set of relative size \(1/C_k\) or more. After \(j\) deletions the remaining order is at most \(n(1-1/C_k)^j\le n\exp(-j/C_k)\). For \(j=\lceil C_k\ln n\rceil\) at most one vertex remains. This proves the ordinary logarithmic bound, including \(n=1\).
+\end{proof}
+
+\subsection*{Arbitrarily long handles before a short fork}
+Subdividing an attachment edge separates the first chosen neighbour from the point where the module condition is available. There is a way of lifting the weight bound across this edge without marked-set equipment. The slice invariant must include all untouched vertices, since a later application may retain some of them.
+
+\begin{proposition}\label{prop:handles}
+In Proposition~\ref{prop:short}, each attachment edge \(bc\) may be subdivided an arbitrary fixed number of times independently, with a fractional bound at each clique cap.
+\end{proposition}
+\begin{proof}
+Induct at cap \(k\) for the new forbidden tree, with the previous constant \(d=C_{k-1}\) and \(D_*\) as above. At a temporary root \(v\), seek disjoint \(X,Y\) outside \(v\), with \(N(v)\subseteq X\cup Y\), such that
+\[
+                    w(N(v))\le w(X\cup Y)\le a\, w(X).
+\]
+Require \(X\) to admit stable slices of the two kinds in Lemma~\ref{lem:slicepalette}. In testing a slice, include every vertex outside \(X\cup Y\cup\{v\}\) in its later graph. For a failed unsubdivided branch take a stable \(X\) in \(N(v)\) of weight at least \(w(N(v))/d\) and discard the remaining neighbours. Failure gives the required small traces or modular traces in \(G-N[v]\) exactly as above. This establishes \(a=d\). An isolated temporary root allows both sets empty.
+
+Suppose this assertion holds with \(a\ge d\) for a rooted pattern. Give that pattern a new root \(v\) adjacent only to its old root and suppose it fails at \(v\). Write \(L=N(v)\), \(H=G-N[v]\) and initially \(R=\varnothing\) in \(H\). While \(w(R)<w(L)\) and some \(u\in L\) touches \(H-R\), apply the old assertion at \(u\) in the graph on \(\{u\}\cup (H-R)\). A copy of the old pattern there would extend by \(v\). The resulting pair lies in \(H-R\) and removes positive weight. Add its two sets to \(R\), recording its retained slices in order. Finiteness gives termination.
+
+If \(w(R)\ge w(L)\), keep all recorded slices and discard \(L\) and the discarded portions of \(R\). The total charge is at most \(2w(R)\le2a\,w(X)\). Each earlier slice had all subsequently examined vertices of \(H\) available when it was tested. Discarding \(L\) removes the temporary roots. If \(w(R)<w(L)\), then \(L\) misses \(H-R\). Retain instead a stable subset of \(L\) of weight at least \(w(L)/d\) and discard \(R\) and the rest of \(L\). This slice has zero forward degree, and the total charge is at most \(2d\,w(X)\). Both cases prove the assertion at the new root with constant \(2a\).
+
+A branch with \(j\) extra handle edges therefore has \(a_j=2^jd\). Use the protected root of Lemma~\ref{lem:peel}. In its second alternative apply the rooted assertion to the failed branch in \(J'\) at \(b_0\), obtaining \(X_0,Y_0\) outside \(b_0\). Since \(a_jw(X_0)\ge w(N_{J'}(b_0))\ge\Delta/(2d)\), the guard \(K\) and this pair together cost at most \(a_j[1+2d(6h+2)]w(X_0)\). Keep the slices of \(X_0\) and discard \(Y_0\cup K\). In the first alternative of the lemma use its singleton charge. Taking the maximum of these constants over the finite list and repeating to exhaustion gives a positive retained weight fraction. Lemma~\ref{lem:slicepalette} completes the induction.
+\end{proof}
+
+\section{Forward roots in ordered stable partitions}\label{sec:slices}
+For a rooted tree \(F\), let \(\family(F,k)\) consist of graphs of clique number at most \(k\) admitting an ordered stable partition \(X_1,\ldots,X_t\) in which no \(x\in X_i\) roots an induced \(F\) with all its other vertices in later slices. Vertices other than the root may be tied or appear in any order. The class is hereditary, by restricting each slice. The value of using stable slices instead of single vertices is that a whole surviving neighbourhood can be retained at one deletion.
+
+\begin{theorem}[Reduction to slices avoiding a forward root]\label{th:reduction}
+Fix a vertex \(b\) of a tree \(T\). Root each component of \(T-b\) at its neighbour of \(b\), and list its distinct rooted isomorphism types having at least one edge as \(F_1,\ldots,F_s\). Suppose \(\chi_f\) is bounded on every \(\family(F_j,i)\), \(1\le i\le k\). Then \(\chi_f\) is bounded on the \(T\)-free graphs of clique number at most \(k\).
+\end{theorem}
+\begin{proof}
+If there are no nontrivial types, \(T\) is a star or a single vertex. In the star case, bounded clique number and the absence of the requisite stable set in any neighbourhood bound the maximum degree by Ramsey's theorem. In the other cases let \(D_j(i)\ge1\) be the respective fractional bounds. Put \(C_1=1\) and, at cap \(i\ge2\),
+\[
+       C_i=2(6|T|+4)C_{i-1}\sum_{j=1}^s D_j(i).
+\]
+Induct on \(i\) in the weighted formulation of Section~\ref{sec:weight}. In each application of Lemma~\ref{lem:peel} retain the singleton or the set \(X\). Label the latter slice by the type of the failed component. A single-vertex component cannot fail since \(X\) is nonempty. A forward-isolated singleton may receive any label. For each label \(j\), the induced subgraph on its retained slices in their original order lies in \(\family(F_j,i)\), since deleting the other slices cannot create a forward copy. The retained union carries at least \(w(G)/(2(6|T|+4)C_{i-1})\). Distinct labels can use disjoint fractional palettes of total cost \(\sum_jD_j(i)\). A stable set of the union carries at least its weight divided by that cost, by averaging the fractional cover. This gives \(C_i\).
+\end{proof}
+
+\subsection*{Bristles with arbitrary arms}
+The module criterion detects an extension of length two at the branching vertex of a bristle. For a longer arm, bounded chromatic number of the marked set allows a different choice of that vertex. The marked-set formulation is also stable under lengthening the handle before the branch.
+
+Say that \(R\) is \emph{forceable from a marked set} if for all \(a,\tau\) some \(e_R(a,\tau)\) suffices as follows. Whenever \(\chi^1(G)\le\tau,\ \chi(G)>e_R(a,\tau),\ \chi(Q)\le a\) and \(\chi(G-Q)<\chi(G)\), an induced \(R\) has root in \(Q\) and all other vertices outside \(Q\). The equipment lemma \cite[Lemma~2.6]{distant} gives this for a star rooted at its centre and for a path rooted next to its end. For the star take the independent neighbours. For the path use the equipped path and the additional neighbour avoiding its other vertices.
+
+\begin{lemma}\label{lem:forcehandle}
+If \(R\) has at least one edge and is forceable from a marked set, so is the pattern obtained by adding a new root adjacent only to its old root.
+\end{lemma}
+\begin{proof}
+Let \(M=N(Q)-Q,\ u=e_R(\tau,\tau)\), taking integral thresholds. Assume
+\(\chi(G)>\max\{u,e_R(a+u,\tau)\}\). If \(\chi(M)>u\), choose an inclusion-minimal \(Z\subseteq M\) above threshold \(u\), and \(x\in Q\) touching it. Then \(Y=N(x)\cap Z\) is nonempty of cost at most \(\tau\). Deleting \(Y\) from \(Z\) drops the chromatic number by minimality. Force \(R\) in \(Z\) at \(Y\) and attach \(x\) as the new root. The vertex \(x\) sees only the selected old root in that copy. If \(\chi(M)\le u\), use \(Q\cup M\) as the marked set. Its deletion still drops the chromatic number. The forced root has a neighbour outside \(Q\cup M\), so lies in \(M\). Attach any of its neighbours in \(Q\), which misses every other vertex of the copy.
+\end{proof}
+
+\begin{proof}[Broom-bristle assertion of Theorem~\ref{th:frac}]
+Iterating Lemma~\ref{lem:forcehandle} from the two base patterns gives forceability for every rooted broom and bristle. This includes the pure path cases, starting from an edge. For each such \(F\), induct on \(k\) to bound the \emph{ordinary} chromatic number of \(\family(F,k)\). The case \(k=1\) is immediate. Since open neighbourhoods are in \(\family(F,k-1)\), closed neighbourhoods have some bounded cost \(\tau\). Choose a vertex-critical induced graph of maximum chromatic number and mark the first nonempty slice of its restricted partition. This set is stable and its deletion drops the chromatic number. Above \(e_F(1,\tau)\) the forced root would lie in that slice with the rest strictly later, a contradiction. Now delete the common root of the glued tree. Each nontrivial component is a shortened rooted broom or bristle, or a path. When a junction is the common root the outward branches separate into paths or singletons. Theorem~\ref{th:reduction} gives the assertion.
+
+For example, take three length-seven paths from a common root and add one leaf on each at distance four. Each of the three new branching vertices has two nonleaf neighbours, so this tree is outside the multibroom family even up to induced containment. The construction allows the three arm lengths to be increased independently.
+\end{proof}
+
+\subsection*{Excluding a biclique as a subgraph}
+\begin{theorem}\label{th:monotone}
+For every rooted tree \(F\) and \(s\ge2\) there is \(c(F,s)\) such that a graph of chromatic number greater than \(c(F,s)\) containing no \(K_{s,s}\) as a subgraph has, under every ordered stable partition, an induced \(F\) with slice indices strictly increasing down each branch. Consequently this restriction of \(\family(F,k)\) has bounded ordinary chromatic number independently of \(k\).
+\end{theorem}
+\begin{proof}
+A one-vertex tree is immediate. Let \(t\ge1\) be the height of \(F\). Choose \(b\ge\max\{s,2,\Delta(F)\}\) and \(h\) with \(h+1>\sum_{i=0}^{t-1}(s-1)^i\). A sufficiently wide full tree of height \(h\) can be pruned as in Lemma~\ref{lem:prune} of the appendix to width \(b\), with uniform ancestor edges and no edges between incomparable vertices. Let \(B\) be a sufficient initial width and \(D'=\sum_{j=0}^hB^j\).
+
+To obtain that tree as an increasing subgraph, start with \(S_0=V(G)\). Retain in \(S_{i+1}\) the vertices of \(S_i\) with at least \(D'\) strictly later neighbours in \(S_i\). Each \(S_i-S_{i+1}\) is \(D'\)-colourable by reverse slice order. Thus \(\chi(G)>hD'\) leaves a root in \(S_h\). Choose its children in \(S_{h-1}\), continuing downwards in rank. At each choice fewer than \(D'\) vertices have been used, so all children can be chosen fresh, one at a time.
+
+In the pruned tree form the graph of depths, with an edge for adjacency between comparable vertices at the indicated levels. Consecutive depths are adjacent. At each depth there are at most \(s-1\) earlier adjacent depths, by the common-children argument of Lemma~\ref{lem:prune}. Every depth reaches \(h\) by an increasing path. Counting backwards, at most \(\sum_{i=0}^{t-1}(s-1)^i\) depths reach \(h\) within \(t-1\) steps. A shortest increasing path from a more distant depth is chordless. Use \(t+1\) successive depths of it. Embed each set of children of \(F\) down distinct immediate branches of their parent in the pruned tree, descending to the prescribed next depth. Uniformity on comparable pairs rules out any ancestral chord, and incomparable pairs are nonadjacent. Slice indices increase down the branches by construction.
+\end{proof}
+
+\subsection*{Stable blowups and the first binary obstruction}
+Write \(T(h,d)\) for the full rooted \(d\)-ary tree of height \(h\), and \(S_d\) for the rooted star of \(d\) arms of length two. For a graph \(J\), let \(J[\mathbf m]\) be its blowup by stable bags of sizes \(m_v\), completely joined precisely along the edges of \(J\).
+\begin{theorem}\label{th:blow}
+Stable blowup preserves \(\omega,\chi,\chi_f\). If \(d\ge2\) and \(m_v\ge d\) for all \(v\), then
+\[
+ J[\mathbf m]\in\family(T(2,d),k)
+           \quad\Longleftrightarrow\quad J\in\family(S_d,k).
+\]
+\end{theorem}
+\begin{proof}
+Given a valid order of a blowup, move every bag into its earliest occupied slice. Adjacent bags have distinct earliest slices, hence each slice stays stable. If a forward binary or \(d\)-ary copy now occurs, use an original earliest representative for its root. Every other vertex in the copy was originally later than this representative and belongs to a different bag from the root. The same copy would have violated the original order.
+
+In a synchronized order, any two vertices in the same bag in an induced copy have equal open neighbourhoods in that copy. In \(T(2,d)\) the only such pairs are tips with the same parent. Keeping one tip at each child therefore projects to an induced \(S_d\) on distinct base vertices with a forward root. Conversely a forward \(S_d\) lifts by using \(d\) vertices from each of its tip bags. Lifting a base order by putting each bag in one slice gives the equivalence. Representatives induce \(J\), while projection to \(J\) is a homomorphism, injective on cliques. Ordinary and fractional colourings pull back.
+\end{proof}
+
+To see the limitation of Lemma~\ref{lem:modules}, take the crown \(H=K_{m,m}\) minus a perfect matching, \(m\ge3\), and a root \(c\) complete to one shore \(U\), anticomplete to the other. For any two children in \(U\), exactly one vertex of the opposite shore is private to each relative to the other. Neither can have two private tips. Thus the rooted \(T(2,2)\) is absent at \(c\), though two arms with one tip each do occur. The only nonempty proper modules of \(H\) are singletons. A pair in one shore is distinguished across the bipartition. A module meeting both shores has no exterior neighbour, which connectivity forbids for a proper module. Exactly \(m\) modules contained in \(U\) are needed to cover it. The failed binary tree therefore leaves a trace of unbounded modular covering number.
+
+\subsection*{Five triangle-free families}
+An order for a forward-root exclusion is an existence statement over partitions with ties. A graph may contain many induced copies and still admit a valid order. We record the following precise exclusions for whole graphs. Their induced subgraphs may have different answers.
+
+\begin{proposition}\label{prop:families}
+The class \(\family(T(2,2),2)\) excludes \(M^3(C_5)\), \(KG(8,3)\), the shift graph on nine labels, the standard Zykov graphs \(Z_n\) for \(n\ge9\), and the standard Burling graphs of levels at least five. It also excludes every higher Mycielski iterate starting from \(C_5\) and all larger shift graphs.
+\end{proposition}
+\begin{proof}
+For a finite triangle-free graph and a proposed first slice \(A\), test each \(r\in A\). Choose two later neighbours \(u,v\). The two pools of private tips are formed from later nonneighbours of \(r\) seeing \(u\) or \(v\) exclusively. They are individually stable. Two vertices in each pool, with no edge between the two pairs, give exactly the required witness. Starting from a maximal stable \(A\), remove every \(r\in A\) with such a witness outside \(A\) and repeat. A removed root cannot belong to a legal subset of the current \(A\), since passing to the subset enlarges the available later set. The fixed point is the largest legal subset. Every possible first slice is covered by this test on some maximal stable set. If a nonempty fixed point is found, one can delete it and repeat. An existing valid order restricts to the remainder, and a valid order of the remainder can be appended to this first slice.
+
+Use the usual Mycielski step (one shadow per vertex, adjacent to its original neighbours, and an apex adjacent to all shadows). In \(KG(8,3)\) the vertices are the triples of an eight-set, adjacent for disjointness. In the shift graph the vertices are ordered pairs \(i<j\), with \((i,j)\) adjacent to \((j,k)\) for \(i<j<k\). Applying the preceding exhaustive test rejects all 857 maximal stable sets in \(M^3(C_5)\) on 47 vertices, and all 23,936 in \(KG(8,3)\) on 56 vertices. For the shift graph on nine labels, a 29-vertex induced remainder rejects all 120 candidates. The construction checker implements the test and also accepts \(M(C_5)\) and \(M^2(C_5)\). Higher iterates and larger shift graphs contain the respective obstructions by their definitions.
+
+There is also a uniform shift argument for any fixed rooted \(F\). Colour triples \(i<j<k\) by the strict comparison of the slices of \((i,j),(j,k)\). On sufficiently many labels Ramsey's theorem gives a homogeneous set of \(|F|+1\) labels. Add a parent above the root of \(F\) and label the resulting tree increasingly downwards for one sign, decreasingly for the other. Represent each original vertex by its incoming edge, written in increasing numerical order. Shift adjacency is precisely parent-child adjacency, and each child lies strictly later than its parent.
+
+For Zykov graphs we prove a transversal assertion. Start with pairwise anticomplete triangle-free components and add independent vertices for every tuple selecting one vertex from each component, each adjacent precisely to its tuple. Suppose at least \(d^2+1\) components have chromatic number at least \(d+2\). In each of these mark vertices with at least \(d\) strictly later neighbours in the component. Reverse greedy colouring costs at most \(d\) on the unmarked part, so the marked vertices occupy at least two slices. Choose \(c\) in the earliest marked slice among these components. In \(d^2\) other components choose one marked vertex strictly later than \(c\). Split them into \(d\) groups of \(d\). Choose a transversal \(a_i\) for each group including \(c\) and its designated group members, using a different representative from the designated vertex in each of the other groups' components.
+
+If any \(a_i\) is earlier than \(c\), its group provides \(d\) children, each with \(d\) later neighbours in its own component as tips. Triangle-freeness makes the tips at each child stable, and \(a_i\) misses them. Otherwise all \(a_i\) are later than \(c\) since they see \(c\). Use \(c\) as root, the \(a_i\) as children and their designated members as private tips. All nonroot vertices are later than \(c\). This forces a forward \(T(2,d)\) in either case. In the standard recursion \(Z_1=K_1\), and \(Z_n\) is this transversal construction on \(Z_1,\ldots,Z_{n-1}\). It is triangle-free and has chromatic number \(n\). For the lower bound choose pairwise different colours successively in the components of chromatic numbers \(1,\ldots,n-1\) and use their transversal. For the upper bound use a new colour on the transversals. For \(n\ge9\) the case \(d=2\) applies.
+
+For Burling graphs start with one vertex and its singleton stable probe. At the next level keep the previous graph and for each old probe \(S\) take a separate copy of that graph. For each copy probe \(T\), add \(z_T\) complete to \(T\) and with no other neighbours. The new probes are \(S\cup T\) and \(S\cup\{z_T\}\). With \(n\) vertices and \(p\) probes the new counts are \(n+p(n+p),2p^2\), giving \((3,2),(13,8),(181,128)\) at levels two to four. Within level five take one fourth-level copy and its 128 attached vertices. This induced subgraph has 309 vertices and 1,059 edges.
+
+For a stable first slice, let \(X_v\) indicate membership. Add its nonemptiness clause and one negative pair clause per edge. Each induced \(T(2,2)\) at \(r\) with tips \(u_1,\ldots,u_4\) entails
+\[
+           \neg X_r\ \vee\ X_{u_1}\ \vee\ X_{u_2}\ \vee\ X_{u_3}\ \vee\ X_{u_4}.
+\]
+If \(r\) is chosen, stability excludes its children, so at least one tip must be chosen to block the forward copy. The last row of Table~\ref{tab:rup} checks all 21 pairs of each of 597 such trees and derives the empty clause in 171 inferences. Hence the component has no legal nonempty first slice. Heredity gives the assertion for the full graph and every later level.
+\end{proof}
+
+It remains open whether \(\family(T(2,2),2)\) has bounded fractional chromatic number. More generally, bounds on \(\family(T(2,d),k)\) for all \(d,k\) would settle the fractional conjecture for trees of radius at most three, by Theorem~\ref{th:reduction} applied to \(T(3,d)\). In the ordinary problem for \(T_9\), the remaining global obstruction starts at clique number three with unbounded induced books.
+
+\appendix
+\section{The rainbow induced-path theorem}\label{sec:rainbow}
+We give the qualitative argument, including the path-with-chords input, to specify the constants in Theorem~\ref{th:triangle} without an external graph-theoretic assumption. The grading and extension argument is due to Scott and Seymour \cite[\S2]{rainbow}. The path lemma is a form of the theorem of Galvin, Rival and Sands \cite{grs}. The two traversals of a bounded-outdegree orientation are also used in \cite{hunter}.
+
+\begin{lemma}\label{lem:prune}
+Fix a height \(h\), a finite vertex palette, and \(b\ge s\ge2\). In a graph containing no \(K_{s,s}\) as a subgraph, a sufficiently wide full rooted tree of height \(h\) present as a subgraph has a full \(b\)-ary subtree of the same height, obtained by pruning children, with the following properties. Vertex colour depends only on depth. Incomparable vertices are nonadjacent. On comparable vertices adjacency depends only on their depths. Each depth has at most \(s-1\) earlier adjacent depths.
+\end{lemma}
+\begin{proof}
+The elementary finite Ramsey fact used here is that a complete graph of sufficiently large order with edges of \(q\) colours has a monochromatic clique of any specified size \(l\). Choose vertices successively, retaining each time the largest colour class of neighbours among the remaining vertices. Any prescribed finite number of choices is possible from a sufficiently large initial set. Among \(q(l-1)+1\) chosen vertices with their retained colours, \(l\) have the same colour, and every edge between them has that colour.
+
+For the pruning, induct on height, the assertion at height zero being immediate. Within each immediate branch augment the palette by one bit for adjacency to the initial root. Apply induction at height \(h-1\) and retain many pruned branches with equal depth-colour and comparable-edge patterns. This is possible since there are finitely many patterns. Give the positions in each retained branch corresponding labels \(1,\ldots,Q\), using arbitrary sibling orders. Order the branches and colour each pair by the \(Q\)-by-\(Q\) adjacency matrix from the earlier to the later one. Ramsey's theorem gives at least \(\max(2s,b)\) branches with the same matrix. A nonzero entry gives a \(K_{s,s}\) between that row position in the first \(s\) branches and that column position in the last \(s\). Thus the matrix is zero. Keep \(b\) branches. The enriched palette gives uniformity of all adjacencies involving the root. Taking the original width at least the recursive width and sufficiently large for these two selections meets all requirements.
+
+If depth \(j>0\) had \(s\) earlier adjacent depths, choose the corresponding ancestors along a chain down to depth \(j-1\) and \(s\) children of its last vertex. They give a \(K_{s,s}\). This proves the depth bound.
+\end{proof}
+
+\begin{lemma}\label{lem:traceable}
+For \(s\ge2\) there is \(r_s\) such that a graph containing a path on at least \(r_s\) vertices contains an induced \(P_s\) or a \(K_{s,s}\) subgraph.
+\end{lemma}
+\begin{proof}
+First a graph avoiding both patterns is \(d_s\)-degenerate for some \(d_s\). Choose \(h\) with \(h+1>\sum_{i=0}^{s-2}(s-1)^i\), and a full tree of height \(h\) and width sufficient for Lemma~\ref{lem:prune} with \(b=s\) and one colour. Minimum degree at least the order of this finite tree forces it greedily as a subgraph. In its pruned tree all depths have an increasing route to the last depth, by the consecutive depth edges. At most \(\sum_{i=0}^{s-2}(s-1)^i\) depths can reach it in at most \(s-2\) steps, by its bound on earlier neighbours. From one of the remaining depths a shortest increasing route has at least \(s\) vertices, and has no chord since a chord shortens it. Realize these depths on one chain to obtain an induced \(P_s\). Applying the minimum degree bound to every induced subgraph proves degeneracy.
+
+Restrict to the vertices of the given path with their path order. Orient all edges by a degeneracy order so the outdegree is at most \(d_s\). In path order keep all forward-oriented arcs and insert all consecutive edges directed forward. This acyclic digraph has outdegree at most \(d_s+1\), and its first vertex reaches all vertices. Put
+\[
+                  L(m)=1+\sum_{j=0}^{m-2}(d_s+1)^j .
+\]
+On at least \(L(m)\) vertices, a shortest route from the first to some vertex has at least \(m\) vertices by counting forward. Every original nonconsecutive edge on the extracted sequence is directed backwards in the degeneracy orientation, since a forward chord would shorten the route. On that sequence keep all such edges and direct the consecutive edges backwards. All edges now point backwards, with outdegree at most \(d_s+1\), and the last vertex reaches all the others. A second shortest route, now in this digraph containing every edge of the induced subgraph on the sequence, is induced in the original graph. Taking \(r_s=L(L(s))\) proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:grading}
+Let \(\phi\) be a proper colouring with no rainbow induced \(P_s\). Suppose an ordered partition has parts of chromatic number at most \(w\). If the graph has chromatic number greater than \(wr_s\), some vertex \(t\) has \(s\) neighbours in strictly later parts with pairwise distinct \(\phi\)-colours.
+\end{lemma}
+\begin{proof}
+Align \(w\) local colours across the parts. One of these aligned sets costs more than \(r_s\), and meets each part stably. Direct its edges towards increasing \(\phi\)-colour in any total order of colours. Longest directed-path orders ending at vertices give a proper colouring, so some increasing path has more than \(r_s\) vertices. On these vertices all \(\phi\)-colours are distinct. Lemma~\ref{lem:traceable} gives a biclique there, since an induced \(P_s\) there would be rainbow. A vertex of this biclique in an earliest occupied part has all its opposite-side neighbours strictly later, as its part is stable within the aligned set.
+\end{proof}
+
+\begin{theorem}[Rainbow induced paths, Scott--Seymour]\label{th:rainbow}
+For every \(s\ge2\) and clique cap \(k\ge1\), there is a finite threshold \(R_s(k)\) such that every proper colouring of a graph with \(\omega\le k\) and \(\chi>R_s(k)\) has a rainbow induced \(P_s\).
+\end{theorem}
+\begin{proof}
+First suppose all open neighbourhoods cost at most \(u\). Define \(w_s=0\), \(w_j=u+r_s w_{j+1}\) for \(j=s-1,\ldots,1\). We show \(\rho_s(u)=(w_1+1)r_s\) is a sufficient threshold. Suppose the graph costs more and there is no rainbow induced \(P_s\). For a vertex \(z\) let \(A(z)\) be all endpoints of rainbow induced paths from \(z\), including \(z\). Some \(A(z)\) costs more than \(w_1+1\). Otherwise order the vertices \(z\) and assign each vertex to the first \(A(z)\) containing it. Lemma~\ref{lem:grading} gives \(t\) with \(s\) differently coloured later neighbours. For its assigned \(z\) take a witnessing path from \(z\) to \(t\). It has fewer than \(s\) vertices. A later neighbour \(x\) of a missing colour can be appended at its first neighbour along this path, retaining the prefix through that neighbour. The resulting induced rainbow path puts \(x\) in \(A(z)\), contradicting its later assignment.
+
+Fix such a \(z\). For an induced rainbow path \(Q\) starting there, let \(B(Q)\) consist of endpoints of strict induced rainbow extensions of \(Q\) as a prefix. Choose a longest \(Q\) with \(\chi(B(Q))>w_j\), where \(j=|Q|\). The one-vertex prefix qualifies, and \(j\le s-2\), since no \(s\)-vertex rainbow path exists. The possible immediate successors \(V'\) cost at most \(u\), being neighbours of the last vertex of \(Q\). Each vertex of \(B(Q)-V'\) misses all of \(Q\), as witnessed by its induced extension with at least two new edges. Order \(V'\) and assign each such vertex to the first \(v\) with endpoint in \(B(Qv)\). By maximality each part costs at most \(w_{j+1}\). Their union costs more than \(r_sw_{j+1}\). Apply Lemma~\ref{lem:grading} in that union. Take a witness extending \(Qv\) to \(t\) in its assigned part, and a later neighbour \(x\) of a colour missing from the witness. Appending \(x\) at its first neighbour on the witness preserves \(Qv\), since \(x\) misses \(Q\). This places \(x\) in \(B(Qv)\), the final contradiction.
+
+Use \(R_s(1)=1\). If a properly coloured graph at the next clique cap has no rainbow induced \(P_s\), neither does any of its open neighbourhoods, which have smaller clique cap. The induction hypothesis bounds their cost by \(R_s(k-1)\). Thus \(R_s(k)=\rho_s(R_s(k-1))\) suffices, with \(R_s(2)=\rho_s(1)\).
+\end{proof}
+
+\section*{Finite verification}
+The five RUP refutations are finite proofs of the assertions recorded in Table~\ref{tab:rup}. No solver is needed for their replay. Exhaustive graph searches verify the two sharpness examples, the two censuses, the finite host and pinned exclusions in Proposition~\ref{prop:groetzsch}, and the stated finite slice decisions. The strip argument, the transfer to all twin multiplicities and the chromatic and weighted inductions are analytic. The numerical checks on the module lemma cover all \(2^{10}\) labelled graphs on five vertices and all \(2^5\) traces in each. Exactly 16,568 of 32,768 traces are fork-free. An independent search tests simultaneous optimal palettes and all 138,694 pairs of qualifying traces in those graphs. The suite also checks 3,426 rooted handle instances, the two mass cases, and the forward conditions against untouched vertices. These last tests illustrate the invariants used in the proofs.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problems on \(T_9\), its ten-vertex extensions, and broom-bristle trees, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, certificate and verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt plus .4pt minus .4pt}
+\bibitem{bier} M. Bierbaumer and M. Buci\'c, Polylogarithmic bound for the Gy\'arf\'as--Sumner conjecture, preprint (2026), \arxiv{2611.06699}.
+\bibitem{chms} A. Carbonero, P. Hompe, B. Moore and S. Spirkl, \href{https://doi.org/10.1016/j.jctb.2022.09.001}{A counterexample to a conjecture about triangle-free induced subgraphs of graphs with large chromatic number}, \journal{J. Combin. Theory Ser. B}{158}{2023}{part 2, 63--69}. \arxiv{2201.08204}.
+\bibitem{distant} M. Chudnovsky, A. Scott and P. Seymour, \href{https://doi.org/10.1002/jgt.22450}{Induced subgraphs of graphs with large chromatic number. XII. Distant stars}, \journal{J. Graph Theory}{92}{2019}{no.~3, 237--254}. \arxiv{1711.08612}.
+\bibitem{grs} F. Galvin, I. Rival and B. Sands, \href{https://doi.org/10.1016/0095-8956(82)90053-3}{A Ramsey-type theorem for traceable graphs}, \journal{J. Combin. Theory Ser. B}{33}{1982}{no.~1, 7--16}.
+\bibitem{gy75} A. Gy\'arf\'as, On Ramsey covering-numbers, in \emph{Infinite and Finite Sets} (Keszthely, 1973), vol.~II, Colloq. Math. Soc. J\'anos Bolyai 10, North-Holland, Amsterdam (1975), 801--816.
+\bibitem{gy87} A. Gy\'arf\'as, Problems from the world surrounding perfect graphs, \journal{Zastos. Mat.}{19}{1987}{no.~3--4, 413--441}.
+\bibitem{gst} A. Gy\'arf\'as, E. Szemer\'edi and Zs. Tuza, \href{https://doi.org/10.1016/0012-365X(80)90230-7}{Induced subtrees in graphs of large chromatic number}, \journal{Discrete Math.}{30}{1980}{no.~3, 235--244}.
+\bibitem{hunter} Z. Hunter, A. Milojevi\'c, B. Sudakov and I. Tomon, \href{https://doi.org/10.1002/jgt.70040}{Long induced paths in \(K_{s,s}\)-free graphs}, \journal{J. Graph Theory}{112}{2026}{no.~4, 438--441}. \arxiv{2411.19173}.
+\bibitem{kp} H. A. Kierstead and S. G. Penrice, \href{https://doi.org/10.1002/jgt.3190180203}{Radius two trees specify \(\chi\)-bounded classes}, \journal{J. Graph Theory}{18}{1994}{no.~2, 119--129}.
+\bibitem{kz} H. A. Kierstead and Y. Zhu, \href{https://doi.org/10.1137/S0895480198339869}{Radius three trees in graphs with large chromatic number}, \journal{SIAM J. Discrete Math.}{17}{2004}{no.~4, 571--581}.
+\bibitem{nearlinear} T. Nguyen, A. Scott and P. Seymour, \href{https://doi.org/10.1007/s00493-025-00177-9}{Trees and near-linear stable sets}, \journal{Combinatorica}{45}{2025}{no.~5, article 49}. \arxiv{2409.09397}.
+\bibitem{scott} A. D. Scott, Induced trees in graphs of large chromatic number, \journal{J. Graph Theory}{24}{1997}{no.~4, 297--311}.
+\bibitem{rainbow} A. Scott and P. Seymour, \href{https://doi.org/10.37236/6768}{Induced subgraphs of graphs with large chromatic number. IX. Rainbow paths}, \journal{Electron. J. Combin.}{24}{2017}{no.~2, P2.53}. \arxiv{1702.01094}.
+\bibitem{brooms} A. Scott and P. Seymour, \href{https://doi.org/10.1016/j.ejc.2019.103024}{Induced subgraphs of graphs with large chromatic number. XIII. New brooms}, \journal{European J. Combin.}{84}{2020}{103024}. \arxiv{1807.03768}.
+\bibitem{survey} A. Scott and P. Seymour, \href{https://doi.org/10.1002/jgt.22601}{A survey of \(\chi\)-boundedness}, \journal{J. Graph Theory}{95}{2020}{no.~3, 473--504}. \arxiv{1812.07500}.
+\bibitem{spirkl} S. Spirkl, \emph{Cliques, Stable Sets, and Coloring in Graphs with Forbidden Induced Subgraphs}, Ph.D. thesis, Princeton University (2018).
+\bibitem{sumner} D. P. Sumner, Subtrees of a graph and the chromatic number, in \emph{The Theory and Applications of Graphs} (Kalamazoo, 1980), Wiley, New York (1981), 557--576.
+\bibitem{modules} D. I. Valdivia, M. Gei\ss, M. Hern\'andez Rosales, P. F. Stadler and M. Hellmuth, \href{https://doi.org/10.26493/2590-9770.1422.9b6}{Hierarchical and modularly-minimal vertex colorings}, \journal{Art Discrete Appl. Math.}{6}{2023}{no.~2, P2.01}. \arxiv{2004.06340}.
+\end{thebibliography}
+\end{document}

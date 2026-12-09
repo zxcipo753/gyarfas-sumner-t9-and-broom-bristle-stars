@@ -1,0 +1,25 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Ordinary and fractional colouring for the nine-vertex tree T9, two ten-vertex extensions, and broom-bristle trees",
+  "description": "The paper proves ordinary chromatic bounds for the nine-vertex tree T9 in triangle-free graphs and for T9 and two ten-vertex extensions in graphs of bounded edge-triangle multiplicity, determines the handle-length cutoff via a periodic bipartite construction, proves a local two-ball chromatic bound for T9 at arbitrary clique number, and proves fractional chromatic bounds at every clique cap for T9 and for all trees obtained by identifying the roots of finitely many rooted brooms and bristles of arbitrary lengths.",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "forbidden induced trees",
+    "fractional chromatic number",
+    "Gyarfas-Sumner conjecture",
+    "rainbow induced paths"
+  ]
+}

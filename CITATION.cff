@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using its mathematical results or verification materials."
+type: software
+title: "Ordinary and fractional colouring for the nine-vertex tree T9, two ten-vertex extensions, and broom-bristle trees"
+authors: &authors
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: https://orcid.org/0009-0009-2486-2485
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: https://orcid.org/0009-0008-3096-1669
+version: "1.0.0"
+date-released: 2026-12-10
+license: CC-BY-4.0
+keywords:
+  - forbidden induced trees
+  - fractional chromatic number
+  - Gyarfas-Sumner conjecture
+  - rainbow induced paths
+preferred-citation:
+  type: unpublished
+  authors: *authors
+  title: "Ordinary and fractional colouring for the nine-vertex tree T9, two ten-vertex extensions, and broom-bristle trees"
+  year: 2026
+  month: 12

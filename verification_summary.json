@@ -1,0 +1,341 @@
+{
+  "constructions": {
+    "book_profiles": {
+      "0": {
+        "markings": 1083,
+        "profiles": 175,
+        "surviving": 159
+      },
+      "1": {
+        "markings": 19463,
+        "profiles": 570,
+        "surviving": 1871
+      },
+      "2": {
+        "markings": 348898,
+        "profiles": 1891,
+        "surviving": 20582
+      }
+    },
+    "conflict_tree": {
+      "conflict_tree_order": 9,
+      "host_vertices": 27
+    },
+    "crown_shore_size": 6,
+    "fork_modules": {
+      "fork_free": 16568,
+      "pairs": 138694,
+      "traces": 32768
+    },
+    "groetzsch_conflict": {
+      "alternative_packing_conflict_edges": 0,
+      "chromatic_number": 4,
+      "expandable_bags": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "host_order": 33
+    },
+    "largest_cap_in_recurrence_check": 20,
+    "marked_handle_tests": [
+      20,
+      162
+    ],
+    "nonprivate_rows": {
+      "10": [
+        1526,
+        198
+      ],
+      "12": [
+        7156,
+        598
+      ],
+      "14": [
+        32754,
+        1774
+      ],
+      "8": [
+        312,
+        64
+      ]
+    },
+    "ordered_slices": {
+      "binary_decisions": {
+        "KG_8_3": {
+          "feasible": false,
+          "order": 56,
+          "rejected_maxima_at_failure": 23936,
+          "residual_order": 56
+        },
+        "Mycielski_1": {
+          "feasible": true,
+          "order": 11,
+          "rejected_maxima_at_failure": 0,
+          "residual_order": 0
+        },
+        "Mycielski_2": {
+          "feasible": true,
+          "order": 23,
+          "rejected_maxima_at_failure": 0,
+          "residual_order": 0
+        },
+        "Mycielski_3": {
+          "feasible": false,
+          "order": 47,
+          "rejected_maxima_at_failure": 857,
+          "residual_order": 47
+        },
+        "shift_9": {
+          "feasible": false,
+          "order": 36,
+          "rejected_maxima_at_failure": 120,
+          "residual_order": 29
+        }
+      },
+      "ternary_tests": [
+        1,
+        84
+      ],
+      "triangle_free_bases": 439,
+      "zykov_transversals": {
+        "component_root": 120,
+        "transversal_root": 120
+      }
+    },
+    "small_tree_census": [
+      {
+        "order": 1,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 1
+      },
+      {
+        "order": 2,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 1
+      },
+      {
+        "order": 3,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 1
+      },
+      {
+        "order": 4,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 2
+      },
+      {
+        "order": 5,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 3
+      },
+      {
+        "order": 6,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 6
+      },
+      {
+        "order": 7,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 11
+      },
+      {
+        "order": 8,
+        "outside_published": 0,
+        "outside_published_and_survey": 0,
+        "trees": 23
+      },
+      {
+        "order": 9,
+        "outside_published": 1,
+        "outside_published_and_survey": 1,
+        "trees": 47
+      }
+    ],
+    "ten_vertex_strip_census": {
+      "both": 32,
+      "canonical_codes": {
+        "both": [
+          "(((((((((())))))))))",
+          "((((((((()()))))))))",
+          "((((((((())())))))))",
+          "((((((((()))()))))))",
+          "((((((((())))())))))",
+          "(((((((()())()))))))",
+          "(((((((()()))())))))",
+          "(((((((()())))()))))",
+          "(((((((()()))))())))",
+          "(((((((()())))))()))",
+          "(((((((())(())))))))",
+          "(((((((())())())))))",
+          "(((((((())()))()))))",
+          "(((((((())())))())))",
+          "(((((((()))(()))))))",
+          "(((((((()))())()))))",
+          "((((((()())(()))))))",
+          "((((((()())())()))))",
+          "((((((()())()))())))",
+          "((((((()())())))()))",
+          "((((((()()))(())))))",
+          "((((((()()))())())))",
+          "((((((()()))()))()))",
+          "((((((()())))(()))))",
+          "((((((())(()))()))))",
+          "((((((())(())))())))",
+          "((((((())())(())))))",
+          "((((((())())())())))",
+          "(((((()())(()))())))",
+          "(((((()())(())))()))",
+          "(((((()())())(()))))",
+          "(((((())(()))(()))))"
+        ],
+        "diagonal_only": [
+          "(((((()())())())()))"
+        ],
+        "neither": [
+          "(((((((()()())))))))",
+          "(((((((())()()))))))",
+          "(((((((()))()())))))",
+          "((((((()()()()))))))",
+          "((((((()()())())))))",
+          "((((((()()()))()))))",
+          "((((((()()())))())))",
+          "((((((()()()))))()))",
+          "((((((()())()())))))",
+          "((((((()()))()()))))",
+          "((((((()())))()())))",
+          "((((((())(())())))))",
+          "((((((())()()())))))",
+          "((((((())()())()))))",
+          "((((((())()()))())))",
+          "((((((())())()()))))",
+          "((((((()))((()))))))",
+          "((((((()))(()())))))",
+          "((((((()))()()()))))",
+          "(((((()()()()())))))",
+          "(((((()()()())()))))",
+          "(((((()()()()))())))",
+          "(((((()()()())))()))",
+          "(((((()()())(())))))",
+          "(((((()()())()()))))",
+          "(((((()()())())())))",
+          "(((((()()())()))()))",
+          "(((((()()()))(()))))",
+          "(((((()()()))()())))",
+          "(((((()()()))())()))",
+          "(((((()()())))()()))",
+          "(((((()())(()())))))",
+          "(((((()())(())()))))",
+          "(((((()())()()()))))",
+          "(((((()())()())())))",
+          "(((((()())()()))()))",
+          "(((((()())())()())))",
+          "(((((()()))(())())))",
+          "(((((()()))()()())))",
+          "(((((())(())()()))))",
+          "(((((())(())())())))",
+          "(((((())(()))()())))",
+          "(((((())()()()()))))",
+          "(((((())()()())())))",
+          "(((((())()())()())))",
+          "((((()()()()()()))))",
+          "((((()()()()())())))",
+          "((((()()()()()))()))",
+          "((((()()()())(()))))",
+          "((((()()()())()())))",
+          "((((()()()())())()))",
+          "((((()()()()))()()))",
+          "((((()()())(()()))))",
+          "((((()()())(())())))",
+          "((((()()())()()())))",
+          "((((()()())()())()))",
+          "((((()()())())()()))",
+          "((((()())(()())())))",
+          "((((()())(()()))()))",
+          "((((()())(())(()))))",
+          "((((()())(())()())))",
+          "((((()())()()()())))",
+          "((((()())()()())()))",
+          "((((())(())(())())))",
+          "((((())(())()()())))",
+          "((((())()()()()())))",
+          "(((()()()()()()())))",
+          "(((()()()()()())()))",
+          "(((()()()()())()()))",
+          "(((()()()())()()()))",
+          "((()()()()()()()()))"
+        ],
+        "square_only": [
+          "((((((()))(())()))))",
+          "(((((())(())(())))))"
+        ]
+      },
+      "diagonal_only": 1,
+      "neither": 71,
+      "square_only": 2
+    },
+    "threshold_witnesses": {
+      "ten_position_vertices": 30,
+      "twelve_position_vertices": 36
+    },
+    "weighted_examples": 12,
+    "weighted_handles": {
+      "outcomes": {
+        "accumulate": 1379,
+        "embed": 513,
+        "exhaust": 1726
+      },
+      "rooted_tests": 3426
+    }
+  },
+  "rup_certificates": {
+    "A10_11": {
+      "inferences": 29072,
+      "injections": 4981,
+      "structural_clauses": 420,
+      "variables": 145,
+      "vertices": 33
+    },
+    "B10_13": {
+      "inferences": 27871,
+      "injections": 4586,
+      "structural_clauses": 704,
+      "variables": 210,
+      "vertices": 39
+    },
+    "B10_stable_11": {
+      "inferences": 5225,
+      "injections": 1173,
+      "structural_clauses": 492,
+      "variables": 145,
+      "vertices": 33
+    },
+    "Burling_5": {
+      "edges": 1059,
+      "inferences": 171,
+      "injections": 597,
+      "structural_clauses": 1060,
+      "variables": 309,
+      "vertices": 309
+    },
+    "T9_11": {
+      "inferences": 4875,
+      "injections": 1240,
+      "structural_clauses": 420,
+      "variables": 145,
+      "vertices": 33
+    }
+  }
+}
